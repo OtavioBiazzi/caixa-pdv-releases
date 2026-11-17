@@ -1,0 +1,754 @@
+{
+ "versoes": [
+  {
+   "version": "0.4.29",
+   "title": "Caixa PDV 0.4.29",
+   "publishedAt": "2026-11-17T19:21:30Z",
+   "notes": "# Caixa PDV 0.4.29\r\n\r\n- **Verificações automáticas (com a IA ligada)**: o app confere sozinho e avisa no canto da tela:\r\n  - **contas a pagar vencendo** (com quantos dias de antecedência você quiser) e as já vencidas;\r\n  - **contas a receber atrasadas**;\r\n  - **mesas esquecidas abertas** (com itens há mais de X horas).\r\n  O aviso tem um botão para abrir a tela certa e só se repete depois do intervalo escolhido. A conferência é feita no próprio computador (não gasta a IA), mas só existe com a IA ligada: sem ela o app fica simples, sem nada automático. Ligue, desligue e ajuste em Configurações → Assistente (IA) → Verificações automáticas, ou pedindo ao assistente (\"me avisa das contas com 5 dias de antecedência\").\r\n- **Rotinas da IA**: peça \"todo dia às 9h veja se tem conta para vencer\" ou \"a cada 2 horas confira as mesas abertas\". A resposta aparece no canto da tela na hora marcada. Lista e parar em Ajuda → Assistente (IA) → Rotinas.\r\n- **Mais coisas que a IA faz (sempre com Confirmar e Ver detalhes)**:\r\n  - **criar produto**: \"cria o produto PASTEL DE QUEIJO em SALGADOS por 9,50, tudo em maiúscula\"; se a categoria não existir, ela é criada;\r\n  - **mudar preço**: \"muda o preço do café puro para 6 reais\" (mostra o preço antigo e o novo);\r\n  - **nova conta a pagar**: \"lança a conta de luz de 230 reais que vence dia 20\" (só registra, não paga).\r\n- **Anexar imagem ou arquivo no chat**: botão de clipe (ou arrastar/colar). Imagem (foto de nota, cardápio, comanda, print), PDF (boleto, nota) ou texto/CSV. A imagem é reduzida antes de enviar. Ex.: mande a foto do boleto e peça \"lança essa conta\".\r\n- **Trocar de monitor ou de resolução**: o assistente, a calculadora e as janelas dos menus voltam para dentro da tela e se ajustam ao novo tamanho.\r\n- **Cliente perguntando à IA**: o tempo de espera passou de 12 s para 75 s (o Gemini às vezes demora, principalmente com anexo).\r\n\r\nNada mudou no banco. As verificações e rotinas ficam em cada computador; as memórias da IA continuam no servidor.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.28",
+   "title": "Caixa PDV 0.4.28",
+   "publishedAt": "2026-11-16T18:01:39Z",
+   "notes": "# Caixa PDV 0.4.28\r\n\r\n- **Funções de IA só com a chave**: enquanto a chave do Gemini não for colocada (Menu Gerencial → Assistente (IA), no servidor), nenhuma função de IA aparece no app. Depois de salvar a chave, aparecem na hora, no servidor e nos clientes.\r\n- **Assistente com IA (Gemini)**: pergunte em português sobre vendas, mesas, produtos, horários ou como usar o app. Ex.: \"quanto vendi hoje até agora?\", \"quais mesas estão abertas há mais de 1 hora?\", \"qual produto mais saiu na semana?\", \"como transfiro para uma submesa?\".\r\n  - Não tem aba nem botão fixo: abre com **Ctrl+Espaço** em qualquer tela, pela caixinha do Total do dia (\"Perguntar ao assistente\"), por \"Perguntar sobre as mesas\" em Mesas em aberto e pelo botão direito numa mesa (\"Perguntar sobre esta mesa\").\r\n  - **Abre a tela certa, até no dia pedido**: \"abre o histórico de ontem\" abre o Caixa naquele dia; relatórios também abrem no período pedido.\r\n  - **Faz coisas com a sua confirmação**: lançar itens numa mesa (\"lança 2 café com leite na mesa 5\"), mudar configurações (\"ativa o modo de mostrar o total só na caixinha\", \"muda o resumo do dia para 18h\") e criar lembretes. Cada ação aparece num cartão com **Confirmar**, **Cancelar** e **Ver detalhes** (mostra exatamente o que vai ser feito: produtos, preços, total, mesa/submesa). Produto que não está no cadastro bloqueia o Confirmar.\r\n  - **Nunca apaga**: não existe ação de apagar, cancelar, estornar, receber nem fechar conta; se pedir, ele explica o passo a passo.\r\n  - Sabe onde fica cada função de IA no app (pergunte \"onde ficam as funções de IA?\").\r\n  - Mesa esquecida aberta há dias aparece como \"desde dd/mm (N dias)\" em vez de \"40300 minutos\".\r\n- **Avisos da IA (canto inferior direito, com animação)**: \"me avisa daqui 10 minutos para conferir o caixa\" mostra um aviso na hora marcada; se pedir para verificar algo (\"me avisa em 30 min se a mesa 5 ainda estiver aberta\"), o assistente confere na hora do aviso. **Resumo do dia** automático às 17h (horário configurável). Configure em Menu Gerencial → Assistente (IA) → Avisos da IA, ou pedindo ao próprio assistente.\r\n  - Os avisos têm borda com cores girando, ficam abertos 15 s e depois encolhem para uma pílula no canto (\"ler mais\"). O texto vem formatado (tópicos e negrito).\r\n  - **Fechar mesa pela IA**: \"fecha a mesa 7 no débito\" ou \"30 no crédito, 21 dinheiro e 40 débito\". O app confere se a soma bate com o saldo antes de liberar o Confirmar (senão mostra quanto falta) e calcula o troco quando o dinheiro passa do valor.\r\n  - Também verifica atualização, cancela lembretes e sabe IP, porta, versão, aparelhos conectados, pessoas atendidas e troco dado. A **senha do servidor nunca vai para a IA**: ela manda abrir a tela do Servidor.\r\n- **Assistente dentro da Ajuda**: em Ajuda e tutoriais → **Assistente (IA)** (ou no botão de expandir do assistente) tem a conversa com mais espaço, atalhos (resumo de hoje, mesas esquecidas, troco, verificar atualização), lembretes marcados (marcar e cancelar), avisos recebidos e mensagens do desenvolvedor. Na busca da Ajuda, \"Perguntar à IA\" tira a dúvida na hora.\r\n- **Memórias da IA**: escreva \"memória: grave que quando eu pedir as vendas do ônibus é pra somar ônibus e a mesa 50\" e ela guarda. Daí em diante basta pedir \"vendas do ônibus\". As memórias ficam no servidor e valem para ele e para todos os clientes (a conversa continua separada em cada computador). Lista e apagar em Ajuda → Assistente (IA) → Memórias.\r\n- **A IA sabe o que está na tela**: mesa aberta (e submesa), venda em andamento, filtros do Caixa e relatório aberto. \"Lança 2 café na mesa aberta\" vai para a mesa que está na tela. Isso só é lido na hora da pergunta; nada fica rodando em segundo plano.\r\n- **Salvar filtro pelo chat**: \"salva um filtro do ônibus e mesa 50 dos últimos 7 dias\" cria o botão no Caixa.\r\n- **Mais leve**: as animações da IA giram uma vez e param (antes ficavam rodando), e a checagem de lembretes ficou mais espaçada.\r\n- **Comandas e lembretes**: a IA vê os lembretes de retirar comanda que ainda não receberam OK, há quanto tempo cada mesa fechou e se ela já foi reaberta (pode ter comanda nova no lugar). Pergunte \"de quais mesas eu tiro a comanda?\" e ela pode dar o OK por você, com Confirmar. Ela também lembra dos lembretes marcados e dos avisos, mesmo depois de limpar a conversa.\r\n- **Avisos que não atrapalham**: ficam no mesmo canto dos lembretes de comanda, sem se sobrepor, e **esperam** enquanto você está dentro de uma mesa, com venda em andamento ou no fechamento. Dá para minimizar, **adiar** (a linha vira \"Adiar por 5 / 10 / 30 min / 1 h\"), conversar ou dar \"Ok, entendi\".\r\n- **Painel do assistente arrastável**: arraste pelo cabeçalho e mude o tamanho no canto; ele lembra onde ficou. Duplo clique no cabeçalho volta ao lugar padrão.\r\n- **Visual quadrado**: assistente, avisos e calculadora seguem o estilo reto do app, com uma borda fina de cores girando na IA.\r\n- **Servidor reorganizado**: Ao abrir o app, Porta e senha e O que os clientes podem fazer, cada permissão com explicação e atalhos \"Liberar acesso completo\", \"Só operar o caixa\" e \"Só consultar\".\r\n- **Liga/desliga da IA no servidor**: desligado, todas as funções de IA somem no servidor e em todos os clientes; os clientes sempre seguem o servidor.\r\n- **Relatórios**: botão \"Perguntar sobre este relatório\" explica o período aberto. No Resumo de vendas, bloco **Troco dado** (total, maior troco, troco médio) com estimativa de notas e moedas.\r\n- **Atualizações refeitas**: versão instalada em destaque, botão de atualizar, novidades das últimas versões e mensagens do desenvolvedor. As versões passam a ser publicadas num repositório só de versões.\r\n  - O que vai para o Gemini a cada pergunta: totais somados dos últimos dias, produtos vendidos, horários, formas de pagamento e as mesas abertas (itens, saldo, pessoas e nomes das submesas). Não vai nome de cliente, documento, observação nem descrição de pagamento. Cliente sem permissão de ver totais recebe respostas sem valores.\r\n- **Busca do Caixa mais limpa**: os links de cima viraram um ⋯ dentro da caixa de busca (Ver exemplos, Montar com botões, Buscar com IA). Os filtros agora vêm sempre completos em duas linhas (Horário e Valor em pares), sem o botão Mais/Menos filtros; o Limpar fica ao lado de \"+ Salvar filtro\".\r\n- **Buscar com IA no Caixa**: no ⋯ da busca → \"Buscar com IA\", escreva do seu jeito (\"mesas que só pediram café depois das 3 da tarde\") e o assistente monta a busca inteligente.\r\n- **Configuração**: Menu Gerencial → Assistente (IA). Crie a chave grátis em aistudio.google.com (Get API key) com a conta Google da loja e cole no computador servidor; a chave fica só nele e os clientes perguntam através do servidor. No plano grátis o Google pode usar o que é enviado para melhorar o serviço.\r\n- **Editar produto pelo botão direito** agora abre o mesmo editor da tela de Produtos (antes abria o modelo antigo).\r\n- **Calculadora**: não muda mais de tamanho ao digitar o primeiro número, e o resultado só aparece no Enter (=); enquanto digita, o visor mostra só a conta. Nova aba \"Perguntar à IA\" (escreva a conta em português e use o resultado no visor com um clique) e \"Configurações da calculadora\" (abrir com Alt, mostrar valor da mesa, arredondar para centavos, guardar últimas contas, voltar tamanho/posição). Com o Alt desligado, abra pela caixinha do Total do dia → Calculadora. O menu ☰ abre as ferramentas num painel ao lado, com o teclado sempre visível. Em cima do visor aparece a mesa (ou submesa, ou venda) aberta com o valor e um botão \"usar\"; as ferramentas (dividir por pessoas, troco, %, 10%) já começam com o valor da mesa e, no dividir, com a quantidade de clientes.\r\n\r\nNada mudou no banco. O servidor guarda a configuração do assistente em `ai-config.json`, na pasta de dados.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.27",
+   "title": "Caixa PDV 0.4.27",
+   "publishedAt": "2026-11-15T21:52:49Z",
+   "notes": "# Caixa PDV 0.4.27\r\n\r\n- **Impressão sem travar**: os números de papel e margens não \"voltam\" mais enquanto você digita. Dá para digitar com vírgula (ex.: 4,5), apagar o campo inteiro e redigitar; o limite só é ajustado quando você sai do campo. O salvamento automático também não sobrescreve mais o que foi digitado durante o salvamento. Vale para os outros números das configurações (quantidade de mesas, alturas, cópias...).\r\n- **Transferência para submesa temporária sem conflito**: o número da temporária (\"Temporaria 1\", \"Temporaria 2\"...) agora é escolhido pelo servidor na hora de gravar a transferência, olhando as submesas que existem naquele momento. Cliente e servidor transferindo da mesma mesa ao mesmo tempo não caem mais na mesma temporária.\r\n- **Quantidade de clientes não volta para 1**: com a mesa aberta e ainda vazia, a quantidade escolhida fica na tela e é gravada junto com os primeiros produtos. Só volta a 1 se você sair da mesa sem lançar nada. Fica só no computador que está mexendo na mesa.\r\n- **Relatório de pessoas**: em Relatórios → Mesas e vendas, nova seção \"Pessoas atendidas\" com total de pessoas, média por mesa, ticket por pessoa e gráficos por dia e por horário. A contagem começa a partir desta versão (as pessoas são gravadas na venda que fecha a mesa).\r\n- **Editar produto pelo botão direito**: na tela de venda, botão direito num produto da grade → \"Editar produto\" abre o cadastro dele.\r\n- **Sem seleção azul pelo app**: clicar e arrastar não pinta mais tudo de azul. A seleção continua onde copiar faz sentido: campos de digitar, ficha e lista de clientes, detalhes de contas e vendas, documentos e recibos.\r\n- **\"mostrar valores\" rápido**: no Caixa (ao lado de Total filtrado) e em Mesas em aberto (ao lado de Realizado hoje), quando a privacidade esconde o total, aparece \"mostrar valores\". Mostra só ali, por 30 segundos, sem desligar a privacidade.\r\n- **Caixa com busca inteligente e filtros salvos**:\r\n  - Busca entende: \"2 cafe\" (exatamente 2), \"2+ cafe\" (pelo menos 2), \"so cafe\" (só teve café), \"canastra kg preco 39\", \"mesa 50\", \"mesa 10-15\", \"onibus\", \"das 10 as 12\", \"depois das 15\", \"acima de 100\", \"abaixo de 30\". Junte com vírgula. Embaixo aparece o que foi entendido.\r\n  - Filtro de horário (de / até) e atalhos de período: Hoje, Ontem, 7 dias, Este mês, Tudo.\r\n  - \"ou\" para juntar alternativas: \"vendas ou mesa 50\" (ou \"vendas + mesa 50\") traz as vendas diretas mais tudo da mesa 50. A vírgula continua sendo \"e\": \"vendas ou mesa 50, depois das 15\". \"vendas\" = vendas diretas (balcão); também entende \"manha\", \"tarde\" e \"noite\".\r\n  - \"como buscar?\" abre exemplos clicáveis feitos com os produtos que mais saem na loja; \"montar busca\" monta sem digitar: escolha \"e\" ou \"ou\" e clique em tipo de venda, mesa, produto (qualquer quantidade, exatamente, pelo menos ou só ele), horário e valor.\r\n  - \"+ Salvar filtro\": dá nome ao filtro atual (ex.: Ônibus, Mesa 50) e ele vira um botão para aplicar com um clique. Fica salvo neste computador.\r\n- **Histórico (Caixa) mais enxuto**:\r\n  - Os filtros menos usados (tipo, status, origem, movimento, pagamento, mesa, valores e horário) ficam em \"Mais filtros\". O botão mostra quantos estão ativos quando fechado.\r\n  - Cada linha tem uma seta que abre ali mesmo os produtos, pagamentos, observação e pessoas da venda.\r\n  - Ações da linha: ficam à mostra só Ver (azul) e Recibo (verde). Editar, pagamentos, duplicar, cancelar, lixeira e apagar foram para o botão \"⋯\", com nome escrito em cada opção.\r\n- **Detalhes da venda e Editar lançamento refeitos**: a janela de detalhes ficou compacta (sem o espaço vazio), com data, status, origem, pessoas e submesa em cima, itens com quantidade, unitário e total, pagamentos com descrição e troco, e os botões Editar lançamento, Editar pagamentos e Recibo ali mesmo. O Editar lançamento virou um bloco só em duas colunas, com data, origem e valor original no topo, e mostra o campo de mesa ou ônibus conforme o tipo.\r\n- **Mesas em aberto do mesmo tamanho** com a privacidade ligada ou desligada.\r\n- **Calculadora flutuante (tecla Alt)**: um toque no Alt abre e fecha. Fica por cima sem travar o app: arraste pelo título e aumente pelo canto. Ela só recebe o teclado depois de clicar nela (borda azul); clicou fora, o teclado volta para o app. Aceita + − × ÷ (x e / também), %, vírgula, Enter/= e C/Esc. Sempre abre na calculadora padrão. No menu ☰: dividir por pessoas, troco, desconto/acréscimo %, 10% de serviço, preço por peso, somar mesas abertas e últimas contas.\r\n\r\nBanco: a tabela de vendas ganha a coluna `people` (pessoas do atendimento). Versões antigas ignoram a coluna.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.26",
+   "title": "Caixa PDV 0.4.26",
+   "publishedAt": "2026-11-08T15:08:10Z",
+   "notes": "# Caixa PDV 0.4.26\n\n- **Rolagem nova no app todo**: a barra de rolagem grossa do Windows, com setinhas, foi trocada por uma mais fina (10px), arredondada e sem setas. Ela continua sempre visível, fica na cor principal ao passar o mouse e é igual em todas as telas, janelas e listas.\n- **Forma de pagamento da conta a pagar**: confirmado que a forma escolhida no cadastro (ex.: Pix) já vem selecionada ao clicar em Pagar, tanto na lista quanto em \"Por fornecedor\", e dá para trocar na hora. Agora isso tem teste automático.\n\nNada mudou no banco. Atualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.25",
+   "title": "Caixa PDV 0.4.25",
+   "publishedAt": "2026-11-08T14:55:42Z",
+   "notes": "# Caixa PDV 0.4.25\r\n\r\n- **Caixa do Total do dia mais clara**: \"Desativar privacidade\" e \"Ativar privacidade\" viraram **Mostrar valores** e **Esconder valores** (com olho aberto ou riscado). \"Relatório deste dia\" virou **Relatório de hoje**, combinando com \"Histórico de hoje\".\r\n- **Total só na caixa (Ajustes de privacidade)**: com essa opção marcada, a linha **Total do dia** fica sempre na parte de baixo da caixa, mostrando o valor ou **Privado**. Ao clicar em Mostrar ou Esconder valores, a caixa continua aberta para ver na hora.\r\n- **Topo com \"só na caixa\"**: em vez do valor, o topo mostra **Hoje**, a quantidade de lançamentos e \"Total na caixinha\".\r\n- **Ajustes de privacidade organizados**: a tela agora tem dois blocos com título e explicação, \"Total do dia neste computador\" e \"Perfis de privacidade\".\r\n- **Configurações organizadas**: Mesas (Funcionamento, Visual e Lembretes), Operações, Aparência (Venda e produtos, Avisos gerais) e Privacidade agora são divididas em blocos com título e uma explicação curta de cada opção, no mesmo estilo. A tela de Impressão perdeu o título repetido e os campos brancos, e nenhuma dessas telas tem mais uma rolagem dentro da outra.\r\n- **Janelas de cadastro sem espaço sobrando**: cliente, produto, conta a receber e conta a pagar não esticam mais na tela inteira. O formulário fica com no máximo uns 1240px de largura, centralizado, e os botões Cancelar/Salvar ficam logo abaixo dele. No cliente, as faixas vazias e a caixa enorme do \"Cadastro ativo\" sumiram, e as seções ganharam título com explicação.\r\n- Sem essa opção marcada, tudo continua como antes: a caixa fecha ao trocar e não tem a linha embaixo.\r\n\r\nNada mudou no banco. Atualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.24",
+   "title": "Caixa PDV 0.4.24",
+   "publishedAt": "2026-11-08T14:17:53Z",
+   "notes": "# Caixa PDV 0.4.24\n\n- **Submesa fechada em outro PC não trava mais a mesa**: se um computador fechava uma submesa enquanto outro lançava itens em outra submesa da mesma mesa, o segundo dava erro de \"conta já fechada\" e os últimos itens lançados se perdiam ao sair da mesa. Agora os itens já fechados são ignorados e o resto, inclusive o que acabou de ser lançado, é gravado normalmente.\n- **OK do lembrete sempre remove em todos os PCs**: a opção \"Ao confirmar em OK aqui, remover também dos outros computadores\" saiu; o OK dado em qualquer computador sempre tira o lembrete dos outros. Cada computador confere a lista do servidor a cada 10 segundos.\n- **Mesa S/N (sem número)**: uma mesa fixa no mapa, logo antes do \"+\", para anotações e submesas que ainda não têm mesa. Funciona como qualquer mesa (submesas, fechamento, histórico) e aparece como \"Mesa S/N\". Na busca, digite s/n.\n- **Previsão de lançamentos em Mesas em aberto**: mostra os lançamentos feitos hoje, quantos faltam (cada submesa conta 1 e a parte principal da mesa conta mais 1) e a previsão final. A lista ganhou a coluna Lançamentos.\n- **Duplo clique em vários itens selecionados**: abre o Remover de todos os selecionados, como o menu do botão direito.\n- **Identificação do pagamento sem foco automático**: a caixa \"Nome da pessoa / identificação\" não vem mais selecionada, então tecla apertada sem querer não escreve nela.\n- **Privacidade: total só na caixa**: nova opção nos Ajustes de privacidade. Com ela, mesmo sem privacidade, o topo mostra \"Clique para ver\" no lugar do valor; o valor aparece na parte de baixo da caixa que abre ao clicar no Total do dia. Vale só para o computador onde foi marcada.\n\nNada mudou no banco. A mesa S/N usa o número reservado 999.\n\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.23",
+   "title": "Caixa PDV 0.4.23",
+   "publishedAt": "2026-11-08T11:51:06Z",
+   "notes": "# Caixa PDV 0.4.23\r\n\r\n- **Lembrete de comanda some nos dois PCs**: o OK dado em um computador era avisado aos outros só naquele instante; se o outro estivesse reconectando, dormindo ou com o app fechado, o lembrete ficava lá para sempre. Agora o servidor guarda os OKs, e cada computador confere essa lista ao abrir, a cada 20 segundos e ao voltar para a janela. O OK dado em qualquer PC sempre remove o lembrete nos outros.\r\n- **Fechar a conta sem lembrete (comanda já retirada)**: na tela de pagamento, com a conta paga, a tecla **] º** (ao lado do Enter) finaliza como o Enter, mas sem criar lembrete em nenhum computador, e já conta como OK. Dá para trocar em Lembretes de comandas: tecla ] º, segurar Shift, segurar Ctrl ou desativado.\r\n- **Avisar fechamentos só dos outros computadores**: em Lembretes de comandas, além de 'Só neste computador' e 'Em todos', agora tem 'Só nos outros computadores'.\r\n- **Tamanho dos lembretes**: em Lembretes de comandas dá para escolher Normal, Compacto ou Pequeno. Ajuda em telas de 1300.\r\n- **Aproximação ao dividir um item**: nova opção 'Aproximar também ao dividir um item entre pessoas', junto da aproximação. Ex.: R$ 25,00 em 3 com R$ 0,50 fica 8,50 + 8,50 + 8,00; a última parte fica com a diferença e o total não muda. Na janela de dividir dá para ligar ou desligar na hora.\r\n- **Tela de pagamento menor em telas pequenas**: em 1366x768, 1300 e parecidas ela ocupava a tela inteira. Agora fica com o mesmo jeito, só que um pouco menor e com folga em volta. Em 1920x1080 continua igual.\r\n- **Atalhos só ao passar o mouse**: os botões não mostram mais F1, F2, Esc escritos; o atalho aparece na dica ao passar o mouse.\r\n- **Planilha automática**: segue como na 0.4.22 (desligada uma única vez ao atualizar; quem religar tem a escolha respeitada).\r\n\r\nNada mudou no banco. O servidor passa a guardar os OKs dos lembretes em `close-notice-acks.json`, na pasta de dados.\r\n\r\nValidação: tela de pagamento conferida em 1920x1080, 1366x768, 1300x760, 1280x720 e 1024x600; QA completo no executável empacotado, como servidor e como cliente, incluindo OK perdido recuperado, tecla ], Ctrl, Enter normal, 'só nos outros computadores', tamanho dos lembretes e divisão de item com aproximação.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.22",
+   "title": "Caixa PDV 0.4.22",
+   "publishedAt": "2026-11-07T23:17:33Z",
+   "notes": "# Caixa PDV 0.4.22\r\n\r\n- **Tela de pagamento em tela cheia sem buracos**: na 0.4.21, com a janela grande, sobrava espaço vazio entre Valor Total, Recebido e Troco. Agora as caixas crescem para ocupar a coluna da direita, com o título colado em cada caixa e o número maior. Em telas pequenas fica como antes.\r\n- **Planilha automática desligada ao atualizar para esta versão**: vale também para quem já tinha passado pela 0.4.18 e religado. Acontece uma única vez; se alguém religar depois, a escolha é respeitada.\r\n- **Porta do servidor ocupada não trava mais o app**: se a porta já estiver em uso (por exemplo, outro Caixa PDV aberto no mesmo PC), aparece um aviso normal em vez da janela \"A JavaScript error occurred in the main process\".\r\n\r\nNada mudou no banco.\r\n\r\nValidação: tela de pagamento conferida em 1920x1080, 1339x865, 1280x720 e 1024x600; teste da migração da planilha; QA completo no executável empacotado, como servidor e como cliente.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.21",
+   "title": "Caixa PDV 0.4.21",
+   "publishedAt": "2026-11-07T22:40:07Z",
+   "notes": "# Caixa PDV 0.4.21\r\n\r\n- **Fechar a venda igual a mesa**: o \"Receber e finalizar\" da venda direta agora abre o mesmo menu do fechar conta da mesa, com a divisão por pessoas. No título aparece \"Venda\" (ou \"Ônibus\" no modo ônibus), e a opção Avançado não aparece. Voltar na tela de pagamento retorna a esse menu.\r\n- **Título do pagamento diz qual conta é**: \"Pagamento - Mesa 005\", \"Pagamento - Mesa 005 · nome da submesa\", \"Pagamento - Venda\" ou \"Pagamento - Ônibus\".\r\n- **Lado direito do pagamento mais legível**: acréscimo, desconto, valor total, recebido e troco ficam num painel só, com o título em cima, alinhado à direita, e o valor grande dentro de uma caixa branca.\r\n- **Botão \"Transferir venda\"** ocupa a largura toda de novo; tinha ficado pela metade depois que o desconto da venda foi para a tela de pagamento.\r\n- **Planilha automática**: continua como na 0.4.18. Quem atualizar de uma versão antiga tem a planilha desligada uma única vez; quem religar tem a escolha respeitada.\r\n\r\nNenhuma mudança no banco: a venda e o ônibus continuam gravados do mesmo jeito.\r\n\r\nValidação: build de produção e o QA no executável empacotado, como servidor e como cliente, incluindo venda dividida, ônibus e o título do pagamento da mesa.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.20",
+   "title": "Caixa PDV 0.4.20",
+   "publishedAt": "2026-11-07T21:04:41Z",
+   "notes": "# Caixa PDV 0.4.20\r\n\r\n- **Ícone maior e mais legível na barra de tarefas**: o \"CDA\" ocupa quase o quadrado inteiro, numa letra mais alta, e a faixa verde, branca e vermelha vai de ponta a ponta embaixo. Na 0.4.19 as letras ficavam pequenas no meio do quadrado e o fundo escuro sumia na barra escura do Windows. Agora o ícone tem o mesmo tamanho visual dos outros, e a faixa tricolor dá o contorno.\r\n- **Planilha automática**: continua como na 0.4.18. Vem desligada, e ao atualizar ela é desligada uma única vez; quem religar tem a escolha respeitada.\r\n\r\nNenhuma mudança no banco ou no funcionamento do app. Se o Windows continuar mostrando o ícone antigo por um tempo, é o cache de ícones dele; ele atualiza sozinho ou ao reiniciar o PC.\r\n\r\nValidação: build de produção e o mesmo QA da 0.4.18 no executável empacotado, como servidor e como cliente.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.19",
+   "title": "Caixa PDV 0.4.19",
+   "publishedAt": "2026-11-07T20:55:10Z",
+   "notes": "# Caixa PDV 0.4.19\r\n\r\n- **Ícone novo**: \"CDA\" em branco sobre o fundo escuro do Caixa, com a faixa verde, branca e vermelha embaixo. Ele fica legível na barra de tarefas, nos tamanhos pequenos (16 a 32 px), e aparece bem tanto na barra escura quanto na clara do Windows. Vale para o executável, o instalador, o atalho e o topo da janela.\r\n\r\nNenhuma mudança no banco ou no funcionamento do app. Se o Windows continuar mostrando o ícone antigo no atalho por um tempo, é o cache de ícones dele; ele atualiza sozinho.\r\n\r\nValidação: build de produção e o mesmo QA da 0.4.18 no executável empacotado, como servidor e como cliente.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.18",
+   "title": "Caixa PDV 0.4.18",
+   "publishedAt": "2026-11-07T20:43:25Z",
+   "notes": "# Caixa PDV 0.4.18\r\n\r\n- **Transferir um produto usa o modal padrão**: no botão direito de um produto, \"Transferir para outra mesa ou submesa\" abre a mesma janela da transferência de vários itens, com o produto já marcado. Nela dá para ajustar a quantidade, escolher mesa e submesa ou marcar mais produtos. O modal antigo foi removido.\r\n- **Clientes mais leves no Wi-Fi**: o servidor compacta o pacote que os clientes baixam a cada atualização (gzip). O conteúdo é o mesmo, só trafega menor, cerca de 5 a 6 vezes. Se a compactação falhar, o servidor manda do jeito antigo.\r\n- **Planilha automática só quando pedir**: a opção \"Sincronizar planilha operacional a cada alteração\" passa a vir desligada. Ao atualizar para a 0.4.18, ela é desligada uma única vez em cada computador; quem religar depois tem a escolha respeitada. O banco não é alterado. A planilha continua disponível pela exportação manual.\r\n- **Planilha agrupada**: com a opção ligada, os lançamentos feitos em até 3 segundos geram uma planilha só, em vez de uma por lançamento. O banco continua gravado na hora, antes da planilha.\r\n\r\nValidação: typecheck e build de produção. Smokes de rede (com a conferência de que o pacote comprimido é idêntico ao original), lembretes, larguras das planilhas e o novo smoke da migração da planilha. QA no Electron com servidor e cliente isolados: lembretes e configurações, fases da 0.4.16, pagamento, desempenho e o novo QA da transferência de um produto (inclui transferência parcial). O executável empacotado 0.4.18 passou no mesmo QA como servidor e como cliente.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.17",
+   "title": "Caixa PDV 0.4.17",
+   "publishedAt": "2026-11-07T17:53:13Z",
+   "notes": "# Caixa PDV 0.4.17\n\n- **Edições no Caixa mais rápidas**: ao editar uma venda, trocar a forma de pagamento, cancelar ou mandar para a lixeira — no servidor ou pelos clientes — o app confirma assim que grava no banco. A planilha automática é atualizada logo em seguida, em segundo plano, como já acontecia nos fechamentos de mesa. Antes, cada edição esperava a planilha inteira, com todo o histórico, ser regerada; quanto mais vendas, mais demorava. A venda direta também ficou mais rápida pelo mesmo motivo.\n- **Medidor de desempenho** em Menu Gerencial > Backup e diagnóstico. Mostra o tamanho do banco, o tempo de cada gravação, o tempo da planilha automática e o tamanho do pacote que os clientes baixam a cada atualização. As cores indicam a situação: verde está tudo certo, amarelo vale acompanhar e vermelho é hora de otimizar.\n- **Planilhas sem nome cortado**: as planilhas do app calculam a largura de cada coluna pelo maior texto que ela tem. O relatório de produtos, o histórico e as listas de contas a pagar e a receber passam a sair em .xlsx (o CSV não guarda a largura das colunas), com uma janela para escolher onde salvar.\n\nValidação: typecheck e build de produção. Smokes de PDV, rede, concorrência, lembretes, regressões, histórico (inclui planilha adiada) e o novo smoke das larguras das planilhas. QA no Electron com servidor e cliente isolados: lembretes e configurações, fases da 0.4.16, pagamento e o novo QA de desempenho. Esse QA confere que a edição de forma de pagamento responde sem esperar a planilha, que a planilha é atualizada em seguida e que o medidor aparece com os quatro números.\n\nO executável empacotado 0.4.17 passou em todo esse QA como servidor e como cliente. O portátil também foi aberto e teve a versão conferida, com dados isolados.\n\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.16",
+   "title": "Caixa PDV 0.4.16",
+   "publishedAt": "2026-11-07T17:36:40Z",
+   "notes": "# Caixa PDV 0.4.16\n\n- Lembretes de comandas com **origem**: em **Menu Gerencial > Mesas > Lembretes**, cada computador escolhe avisar os fechamentos feitos **só neste computador** (padrão) ou **em todos os computadores**. Um cliente fechando uma mesa não gera mais lembrete no servidor, a menos que o servidor peça.\n- Confirmar em **OK** remove o mesmo lembrete nos outros computadores conectados. A opção fica ligada por padrão e pode ser desligada em cada computador.\n- A pilha de lembretes ganhou um título **Comandas (N)** para minimizar ou abrir, com o estado lembrado por computador. Há um limite configurável de lembretes visíveis (padrão 4); depois dele, a lista para de crescer e passa a rolar, com uma barra fina e discreta. Em telas baixas, o limite fica em no máximo 3.\n- Avisos do aplicativo e lembretes ficam no mesmo canto, com a mesma aparência, sem se sobrepor.\n- Botão **+** da grade de mesas: uma opção só, em **Mesas > Visual**, que vale para todos os computadores. No cliente sem permissão para editar configurações, ela aparece somente leitura.\n- **Nova tela de pagamento** com a disposição de \"Receber\" e o visual dos outros modais:\n  - cliente no topo (consumidor não identificado por padrão) com **Pesquisar**;\n  - formas de pagamento com ícones e atalhos F1–F6;\n  - lista Pagamento/Valor com o valor restante no mesmo padrão das linhas;\n  - Valor Total, Recebido e Troco em destaque à direita.\n- **Contas a receber** só libera depois de escolher o cliente no topo, e a janela de conta a receber usa esse cliente sem pedir de novo.\n- **Acréscimo e desconto** (em % ou R$) passaram para a tela de pagamento, à direita, para mesas e para a venda. Saíram do Fechar conta e do botão \"Desconto da venda\". Podem ser alterados até o primeiro pagamento ser lançado.\n- **Dividir por pessoas** no Fechar conta começa em 1 e não altera mais a quantidade de clientes da mesa. Se o desconto mudar no pagamento, o valor por pessoa é recalculado.\n- **Fechar parcial** fica escondido por padrão. Para separar contas, use a transferência para submesa. Quem quiser pode religar em Mesas > Funcionamento.\n- Modais padronizados: cantos retos como os menus e o X do título sem moldura em todos.\n- **Pesquisa de clientes** no estilo cadastro de clientes: busca por nome, CPF/CNPJ, telefone ou e-mail, filtros de tipo e ativo, e Enter ou duplo clique seleciona. **Novo (F2)** e **Alterar (F3 ou botão direito)** abrem o cadastro completo da tela de Clientes (tipo cliente/fornecedor, documento, contato, endereço, observação; só o nome é obrigatório) e selecionam o cliente salvo.\n- **Correção:** edições rápidas seguidas numa mesa (por exemplo duplicar, editar e remover) podiam fazer itens removidos voltarem, porque o servidor os tratava como incluídos por outro computador. Agora a lista de itens conhecidos acompanha cada salvamento confirmado.\n- **Mesas em aberto**: com a privacidade ligada, Realizado hoje e Previsão do total aparecem como Privado. O saldo que falta fechar continua visível.\n- **Alterar valor (peso)**: itens pesados passam a ser alterados pelo valor em R$, e o peso é calculado e exibido.\n- A caixa de quantidade do carrinho não mostra mais as setinhas nativas; os botões − e + continuam.\n- **Seleção múltipla no carrinho**: Shift+clique seleciona um intervalo e Ctrl+clique adiciona ou retira itens. Com vários itens, o botão direito mostra quantos estão selecionados e permite Duplicar, Desconto em % em cada item, Observação em todos, Transferir (a transferência em lista abre já marcada e é feita numa única operação) e Remover com confirmação. As opções de um item só aparecem desabilitadas. Esc volta a um item; itens pagos e carrinho comprimido ficam fora da seleção múltipla.\n- **Financeiro e clientes com botão direito**:\n  - Contas a pagar e a receber: Ver detalhes (emissão, parcela, pagamentos e linha do tempo), Alterar, Pagar/Receber, marcar para pagamento agrupado, Duplicar e Recibo.\n  - Saldos por fornecedor e por cliente: ver as contas da pessoa e pagar/receber.\n  - Clientes: ficha completa, contas pendentes e alterar cadastro.\n- Contas **vencidas com saldo** continuam na lista mesmo fora do período quando A pagar/A receber está marcado. Ficam no topo, com a etiqueta \"fora do período\", e uma nota no total mostra quanto delas está incluído.\n- Ajuda: novos tutoriais de lembretes e seleção múltipla; tutoriais de período e de mesas em aberto atualizados.\n\n- Menu do botão direito do carrinho reorganizado: **Juntar produtos repetidos** em primeiro, grupos com ícones e sem opções repetidas. Com vários itens selecionados, o botão direito em qualquer ponto do carrinho abre o menu de vários, e o Esc fecha o menu e desfaz a seleção.\n- Na tela de pagamento, as setas do teclado pulam Contas a receber enquanto não há cliente escolhido.\n\nValidação: typecheck e build de produção. Smokes de PDV, rede (inclui a nova confirmação de lembrete com e sem senha), lembretes (origem e padrões), privacidade, concorrência entre mesas, regressões, histórico, refinamentos e contas a pagar opcionais. QA no Electron com servidor e cliente isolados, com o mesmo conjunto anterior de lembretes e configurações e QA novos das fases 1 a 4:\n- lembrete só do cliente e de todos;\n- OK no servidor removendo do cliente;\n- limite com rolagem em 1280×720 e 1024×600;\n- aviso e lembretes sem sobreposição;\n- botão + vindo do servidor;\n- privacidade do resumo;\n- vencidas fora do período;\n- menus do financeiro;\n- seleção múltipla com dados conferidos no servidor.\n\nO executável empacotado 0.4.16 passou em todo esse QA como servidor e como cliente. O portátil também foi aberto e teve a versão conferida, com dados isolados.\n\nAtualize servidor e clientes para a mesma versão: a confirmação de lembretes usa uma rota nova do servidor."
+  },
+  {
+   "version": "0.4.15",
+   "title": "Caixa PDV 0.4.15",
+   "publishedAt": "2026-11-01T18:26:00Z",
+   "notes": "# Caixa PDV 0.4.15\r\n\r\n- Novos lembretes para retirar comandas após o fechamento: avisos compactos no canto direito, usando a paleta do aplicativo, com número da mesa e nome da submesa quando houver. Permanecem até confirmar em OK, sobrevivem à reabertura e ficam ocultos dentro de uma mesa e nos menus.\r\n- Lembretes desativados por padrão, com configuração independente em cada computador em **Menu Gerencial > Mesas > Lembretes**. Permite escolher dias da semana e ignorar mesas específicas, intervalos ou mesas a partir de um número, como `47+`.\r\n- Configurações reorganizadas: **Mesas** reúne Funcionamento, Visual e Lembretes; **Aparência** reúne Interface, Venda e produtos e Avisos gerais. Ajustes visuais locais são aplicados sem reiniciar e permanecem separados das regras do servidor.\r\n- Opção local para ocultar o botão + da grade em **Mesas > Visual**.\r\n- O valor dividido por pessoa passa a ser sugerido ao informar os pagamentos. Cartão, Pix e outros meios são limitados ao saldo restante; dinheiro recebido continua permitindo valores maiores para calcular o troco.\r\n- Menu do botão direito nos itens com Duplicar produto e Alterar peso. O peso recalcula o valor, e a contagem no topo do carrinho fica arredondada sem alterar as quantidades das linhas.\r\n- Transferências preservam o total ajustado manualmente, os centavos e o peso entre origem e destino. Salvamentos antigos não podem reinserir itens já transferidos ou removidos em outro terminal.\r\n- Corrigido o bloqueio do pagamento ao cancelar a abertura manual do caixa. Melhorada a proteção do formulário durante fechamento e transferência, o tratamento de falhas e o timeout da resposta do servidor.\r\n\r\nOs avisos de fechamentos realizados em outros computadores são recebidos enquanto há conexão com o servidor. Pendências já recebidas continuam salvas localmente.\r\n\r\nValidação: compilação e testes de PDV, rede, financeiro, concorrência, fechamento por escopo, caixa, identidade no Histórico, privacidade e transferências. Fluxos de servidor/cliente conferidos em 1024×600 e 1280×720, incluindo configurações locais, notificações, pagamentos mistos, peso, duplicação, filtros e repetição segura após perder a resposta de um fechamento já gravado. Os relatos raros de perda de itens não foram todos reproduzidos; esta versão corrige os casos concretos identificados.\r\n\r\nO executável empacotado 0.4.15 passou nesses fluxos como servidor e cliente. O portátil também foi aberto e sua versão conferida com dados isolados.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.14",
+   "title": "Caixa PDV 0.4.14",
+   "publishedAt": "2026-10-31T19:12:23Z",
+   "notes": "# Caixa PDV 0.4.14\n\n- Cadastro de pessoas com tipo Cliente, Fornecedor ou Cliente e fornecedor. Fornecedores cadastrados nessa tela ficam disponíveis nas contas a pagar, também pelo cliente autorizado.\n- Pagamentos e recebimentos com data e hora editáveis, preenchidas com o momento atual. A data escolhida é preservada nas operações individuais e agrupadas.\n- Busca por prefixo nas listas cadastradas, reiniciando após uma pausa. Tab percorre os campos sem parar nos botões auxiliares; F2 abre o cadastro correspondente.\n- Resumo de Mesas em aberto com saldo pendente, realizado hoje e previsão do total, somando o realizado ao saldo restante das mesas.\n- Corrigida a edição do número da mesa no Histórico, sem alterar uma mesa em uso ou a sessão original da venda.\n- Descrições geradas automaticamente acompanham mudanças de mesa e pagamento. Nomes, identificações e descrições livres são preservados.\n- Filtros por pagamento consideram somente a parcela selecionada nos valores e totais. Uma conta com R$ 30 em crédito e R$ 30 em débito soma R$ 30 ao filtrar crédito. Relatórios e Excel seguem o mesmo recorte; valores dos itens são rateados proporcionalmente sem alterar os dados da venda no banco.\n- Nova opção Habilitar aba FREQUENTE em Produtos: exibe, no fim das categorias, até 24 produtos mais vendidos em operações válidas. O ranking usa cache e só é solicitado com a opção habilitada.\n- Duplicar produto abre um rascunho para conferir, sem copiar códigos únicos, vínculo de importação ou saldo de estoque. Cancelar não grava o produto.\n- Editor compacto de pagamentos no Histórico, com todas as partes editáveis e validação do total. Ícone de detalhes centralizado.\n- Migração do banco com backup, preservando os cadastros e os dados financeiros anteriores.\n\nValidação: compilação completa; testes de PDV, rede, concorrência, fechamento parcial, caixa, migrações, regras financeiras e privacidade. Conferência no Electron como servidor e cliente de cadastro, teclado, datas, pagamentos agrupados, duplicação, FREQUENTE, filtros e edição do Histórico. Interface do editor de pagamentos verificada em 1280×720 e 1024×600.\n\nO executável empacotado 0.4.14 passou nos fluxos acima como servidor e cliente, incluindo pagamentos agrupados por HTTP e permissões. O portátil 0.4.14 também abriu com dados isolados e a seleção de modo disponível.\n\nAtualize o servidor e os clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.13",
+   "title": "Caixa PDV 0.4.13",
+   "publishedAt": "2026-10-30T18:29:09Z",
+   "notes": "# Caixa PDV 0.4.13\r\n\r\n- Privacidade padrão ajustada para ocultar o Total do Dia e o Total filtrado do Histórico, mantendo valores individuais, detalhes, edição e recibos acessíveis.\r\n- Atualização automática do antigo perfil padrão Reservado, preservando perfis personalizados e alterações posteriores. As regras continuam definidas pelo servidor, com ativação independente em cada computador.\r\n- Acesso ao recibo separado da visibilidade dos totais. Permissões do servidor para visualizar valores, totais e imprimir continuam sendo respeitadas.\r\n- Destino local de impressão identificado como Este computador, separado do Computador servidor.\r\n- Falhas de conexão ou impressão aparecem dentro do recibo e permitem tentar novamente. A abertura do PDF de apoio não é mais informada como impressão bem-sucedida.\r\n- Recibos PDF com texto selecionável e tamanho consistente. Contas longas em A4 são divididas em páginas, sem encolher todo o conteúdo.\r\n- Ajustes no papel de 58 mm, no cabeçalho e na altura do recibo térmico. Papel personalizado respeita a altura configurada; documentos muito longos paginam sem cortar os itens.\r\n- Prévia do recibo do Histórico ajustada para não ser recortada pela janela interna.\r\n\r\nValidação: compilação de produção; testes de PDV, rede, identificação no Histórico e migração dos perfis; interface em 1024×600 com servidor e cliente; PDF e encaminhamento de impressão nos dois sentidos, incluindo falhas e recuperação. Recibos de 58 mm, 80 mm, papel personalizado e A4 conferidos, com preservação de todos os itens e do rodapé nos documentos longos. As filas de impressão foram simuladas; não houve impressão física em papel.\r\n\r\nO executável empacotado 0.4.13 foi conferido como servidor e cliente, incluindo salvamento real de PDFs e conferência dos valores. Documentos longos preservaram os 200 itens no papel de 80 mm e os 100 itens no A4. O portátil 0.4.13 também abriu com dados isolados.\r\n\r\nAtualize o servidor e os clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.12",
+   "title": "Caixa PDV 0.4.12",
+   "publishedAt": "2026-10-29T20:04:53Z",
+   "notes": "# Caixa PDV 0.4.12\r\n\r\n- Contas a Pagar e Receber com lista compacta, totais à direita e cadastro na aba Registro, dentro da mesma janela.\r\n- Filtros de abertas/quitadas independentes: A pagar/Pagas e A receber/Recebidas. Mais filtros fica antes dessas caixas e reúne os atalhos de período e outras situações. Mantida a escolha entre emissão e vencimento.\r\n- Duplicar na barra principal abre uma nova conta para conferência, sem copiar pagamentos, recebimentos ou vínculos da venda original. Cancelar a cópia não cria registros.\r\n- Recibo na barra principal das duas telas. O recibo de conta a pagar mostra fornecedor, documento, datas, valor, pagamentos e saldo. Contas a receber manuais ou antigas também geram recibo quando a venda não está no resumo operacional.\r\n- Prévia do recibo ajustada para telas menores, com botões de fechamento, PDF e impressão dentro da área disponível. Exportação conferida em 80 mm e A4.\r\n- Cadastros de Produtos, Categorias, Adicionais e Clientes reorganizados em listas com comandos no topo e edição em Registro. Corrigidos contraste, margens e o zero solto no formulário de estoque. Busca desses cadastros ignora acentos.\r\n- Clientes com saldo e quantidade de contas pendentes na lista, acesso à ficha completa e às pendências da pessoa.\r\n- Perfis de privacidade editáveis no servidor: criar, duplicar, excluir e escolher as regras de topo, histórico e relatórios. Valores do histórico podem ficar sempre visíveis, somente durante pesquisa ou sempre ocultos.\r\n- Clientes recebem as mesmas definições de privacidade do servidor; ativar/desativar continua independente em cada computador. O perfil aplicado ao ativar e ao desativar pode ser configurado.\r\n- Salvamento automático aguarda ajustes pendentes ao fechar Configurações e evita que uma gravação anterior sobrescreva uma edição mais recente.\r\n- Visão Geral mais compacta, com indicadores e atalhos organizados.\r\n- Histórico pelo botão direito da mesa abre na data atual e filtra a mesa exata. Corrigida a marcação de fechamento em mesas sem itens e restaurada a prioridade da cor verde.\r\n- Removido o botão Ir para Mesas do resumo de mesas abertas.\r\n\r\nValidação: compilação completa; testes de PDV, rede, concorrência, perfis/status; interface em 1024×600 e 1280×720; pagamentos agrupados, duplicação sem repetir quitações e recibos pelo servidor e cliente. PDFs de 80 mm e A4 conferidos. O executável empacotado 0.4.12 passou nos mesmos fluxos financeiros com servidor e cliente; o portátil 0.4.12 também abriu com banco isolado e carregou a interface principal.\r\n\r\nAtualize o servidor e os clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.11",
+   "title": "Caixa PDV 0.4.11",
+   "publishedAt": "2026-10-25T21:36:40Z",
+   "notes": "# Caixa PDV 0.4.11\r\n\r\n- Cadastro de contas a pagar mais simples: descrição e vencimento opcionais. Apenas o valor é obrigatório, exceto o primeiro vencimento de parcelas ou recorrências.\r\n- Novas contas ficam sem forma de pagamento predefinida. Formas já escolhidas em contas antigas são preservadas; ao pagar, é necessário escolher o meio utilizado.\r\n- Documento, categoria e centro de custo ficam visíveis no formulário. Categorias e centros de custo podem ser cadastrados e removidos pelo botão “+”, inclusive no cliente autorizado. Remover um cadastro não altera contas antigas nem o recria ao reiniciar.\r\n- Valores e saldos alinhados à direita, com destaque para Falta pagar/Falta receber. Textos repetitivos e o seletor Linhas foram removidos; a paginação aparece somente quando necessária.\r\n- Pesquisa, Por fornecedor/cliente e Registro mantêm a barra de ações e os filtros na mesma posição. Pagamentos e recebimentos agrupados usam o botão principal Pagar/Receber.\r\n- O atalho Ver todas em aberto fica junto à busca e amplia o período mantendo somente as contas pendentes.\r\n- A permissão de produtos permite criar, editar e excluir produtos/categorias no cliente sem exigir também a liberação dos ajustes operacionais do servidor.\r\n- Rede → Permissões agora oferece Liberar acesso completo. As permissões existentes são preservadas até o servidor salvar uma nova configuração. A conexão e a aparência continuam próprias de cada computador.\r\n- Corrigido o formulário de pagamentos registrados que ultrapassava a largura do cadastro. Campos flexíveis e observação na linha seguinte, mantendo a edição de vários pagamentos em telas menores.\r\n- Contas sem descrição recebem uma identificação de exibição pelo fornecedor, documento ou categoria; os resumos mostram valor da conta, já pago e saldo restante.\r\n\r\nValidação: compilação aprovada e nove testes de PDV, rede/permissões, migrações com backup, financeiro, caixa, concorrência, fechamento parcial e identificação no histórico. Conferidos também os formulários, pagamentos agrupados e permissões ao vivo no Electron. O executável empacotado 0.4.11 abriu com dados isolados, preservou os campos opcionais e o saldo parcial, e passou na conferência do editor em 1280 × 720 e 1024 × 600.\r\n\r\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.10",
+   "title": "Caixa PDV 0.4.10",
+   "publishedAt": "2026-10-25T17:23:14Z",
+   "notes": "# Caixa PDV 0.4.10\n\n- Contas a pagar e a receber mais simples: menos botões e colunas visíveis, com cancelamento, exclusão e recibos em “Mais ações”. A ação de pagar/receber várias contas aparece ao marcar as contas.\n- Filtros resumidos a busca, situação e período. Datas específicas e escolha entre emissão/vencimento ficam em “Escolher datas”. Ampliar o período mantém a situação escolhida.\n- Cadastro de conta a pagar com descrição, fornecedor, valor, forma prevista, emissão, vencimento e observação. Pix vem selecionado inicialmente; a forma escolhida é lembrada ao pagar.\n- Cadastro de conta a receber com cliente, descrição, valor, vencimento e observação. Campos extras ficam recolhidos em “Mais opções”.\n- Campo de conta corrente/conta prevista removido dos formulários. Os dados anteriores são preservados ao editar contas antigas.\n- Novo cadastro de fornecedores em Contas a Pagar, com criação e exclusão também pelo cliente autorizado. Remover um fornecedor mantém suas contas antigas e não recria o cadastro ao reiniciar.\n- Pagamento e recebimento em uma janela com forma e valor preenchidos, incluindo pagamentos parciais, recebimentos agrupados e troco em dinheiro.\n- Melhor aproveitamento de telas menores, mantendo os totais visíveis e a rolagem na lista de contas.\n\nValidação: compilação e geração do instalador; testes de migração com backup, fornecedores, reinício, rede/permissões, financeiro, PDV, caixa, concorrência e fechamento parcial. Conferência no Electron como servidor e cliente, em 1280 × 720 e 1024 × 600, incluindo preservação de dados antigos e pagamentos/recebimentos parciais e agrupados.\n\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.9",
+   "title": "Caixa PDV 0.4.9",
+   "publishedAt": "2026-10-18T22:37:33Z",
+   "notes": "# Caixa PDV 0.4.9\n\n- Contas a receber e a pagar: “Todo o período” amplia as datas mantendo a situação escolhida. O aviso “Ver todas em aberto” mostra somente contas pendentes, sem misturar contas quitadas.\n- Clientes: novo acesso direto às contas pendentes na ficha, com descrição e saldo de cada conta.\n- Cadastro de cliente em Contas a Receber e dentro da criação de uma cobrança, sem perder os campos já preenchidos. O cliente criado fica selecionado na nova conta.\n- Ajuda e tutoriais no Menu Gerencial: 27 explicações com busca sem acentuação, categorias, passos e atalhos para as telas. Inclui endereço da conexão e senha salva, que fica oculta até clicar em mostrar.\n- Total do Dia: novo resumo de Mesas em aberto, somando o saldo restante da principal e das submesas. Valores já pagos ficam fora da previsão.\n- Histórico: o filtro aberto pelo atalho de uma mesa ou de um dia é usado uma vez. Ao reabrir o Caixa normalmente, volta à consulta de hoje sem reaplicar o filtro antigo da mesa.\n\nValidação: compilação de produção; testes existentes de PDV, rede, concorrência entre terminais, fechamento parcial, histórico, caixa e recebimentos agrupados. Testes no Electron com servidor e cliente confirmaram os filtros, cadastro durante a cobrança, pendências por cliente, ajuda, atalhos e soma de mesas parcialmente pagas. Conferência visual em 1280 × 720 e 1024 × 768.\n\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.8",
+   "title": "Caixa PDV 0.4.8",
+   "publishedAt": "2026-10-15T15:00:55Z",
+   "notes": "# Caixa PDV 0.4.8\n\n- Contas a receber e a pagar aproveitam melhor a janela: títulos repetidos, dicas e botões de situação redundantes foram removidos.\n- O botão de exportação CSV agora é um ícone na linha das abas, sem ocupar uma faixa própria.\n- Filtros de período e busca ficaram mais compactos e claros, inclusive em janelas de 1024 px de largura.\n- A barra de ações financeiras ficou menor sem alterar as operações existentes.\n\nValidação: compilação de produção e conferência das duas telas no Electron em 1280 × 720 e 1024 × 600."
+  },
+  {
+   "version": "0.4.7",
+   "title": "Caixa PDV 0.4.7",
+   "publishedAt": "2026-09-29T19:39:06Z",
+   "notes": "# Caixa PDV 0.4.7\n\n- Busca de várias mesas de uma vez (`001, 004, 021`) no mapa, Histórico e Relatórios, inclusive exportação.\n- Cadastro de produtos e categorias editável no cliente quando o servidor libera edição de configurações e gerenciamento de produtos. Sem essas permissões, continua bloqueado.\n- Avisos informativos do PDV respeitam a opção de notificações; erros que impedem a operação continuam visíveis.\n- Renomear submesa agora troca o nome existente, inclusive quando está vazia, preservando itens lançados por outro terminal.\n- Filtro de produtos com texto legível e linhas de resultado de altura estável mesmo quando só há um produto.\n- Nova opção em Operação para ocultar a identificação da pessoa no fechamento total.\n- Venda e Mesa mantêm carrinhos separados ao alternar telas; mudanças pendentes da mesa são gravadas ao sair dela.\n\nValidação: compilação de produção, testes de rede, fechamento, concorrência, histórico e caixa; conferência no Electron dos filtros, renomeação, carrinhos, avisos e identificação no pagamento.\n\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.6",
+   "title": "Caixa PDV 0.4.6",
+   "publishedAt": "2026-09-26T15:15:27Z",
+   "notes": "# Caixa PDV 0.4.6\n\n- Cabeçalho do carrinho mais compacto em Venda e Mesa: removido o texto “Qtd.” e botão “Produtos” abreviado para “Pd”.\n- Reduzidos largura mínima do botão e espaços entre os controles para manter os elementos dentro do carrinho.\n- Descrição completa mantida no tooltip e na identificação acessível do botão.\n\nValidação: build de produção e conferência no Electron em 1024 e 1280 pixels, com todos os controles dentro do cabeçalho e ajuste de quantidade funcionando.\n\nMantém as correções de histórico, cancelamento e desempenho da 0.4.5. Atualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.5",
+   "title": "Caixa PDV 0.4.5",
+   "publishedAt": "2026-09-26T15:06:03Z",
+   "notes": "# Caixa PDV 0.4.5\n\n- Botão de verificar atualização centralizado na tela de conexão do cliente.\n- Histórico mostra o nome da mesa temporária, da submesa e a identificação informada no pagamento, inclusive em fechamentos completos de submesa. A identificação também está disponível no fechamento de toda a mesa.\n- Registros anteriores aproveitam nomes ainda presentes nas observações e nos pagamentos. Nomes que nunca foram salvos não podem ser reconstruídos.\n- Cancelamento no cliente usa a mesa devolvida pelo servidor, sem aguardar outra consulta completa. Pendências de produtos continuam sendo salvas antes do cancelamento.\n- Fechamentos e cancelamentos confirmam após gravar o banco; a planilha automática passa a ser atualizada em segundo plano. Exportações são serializadas e a saída normal do aplicativo aguarda os trabalhos pendentes.\n- Consultas de lançamentos deixam de carregar os produtos de todas as vendas antigas. Saldo do caixa é calculado diretamente no banco; edição e cancelamento de venda consultam apenas a venda envolvida.\n- Histórico usa índices de clientes e contas vinculadas para evitar buscas repetidas.\n\nValidação: build de produção, testes de identidade/histórico, igualdade dos lançamentos, fila de exportação, financeiro, rede, concorrência, fechamento e saldo do caixa; conferência visual e de fluxos no Electron com dados isolados.\n\nNo teste isolado inicial com 1.500 vendas e 15.000 produtos, a montagem dos lançamentos passou de 244 ms para 68 ms, mantendo os mesmos resultados. Essa medição não representa o tempo completo de uma operação pela rede.\n\nAtualize servidor e clientes para a mesma versão."
+  },
+  {
+   "version": "0.4.4",
+   "title": "v0.4.4 - correcoes de fluxo e saldos financeiros",
+   "publishedAt": "2026-09-26T14:35:14Z",
+   "notes": "# Caixa PDV 0.4.4\r\n\r\nCorreções de fluxo e financeiro, preservando o visual e as melhorias da série 0.4.\r\n\r\n- Transferências permanecem na mesa/submesa de destino, sem voltar ao início.\r\n- Carrinho comprimido mantém o cabeçalho e não mostra texto adicional.\r\n- Histórico mostra descrições e clientes e permite editar todos os meios de pagamento de uma venda.\r\n- Contas a receber: saldo por cliente e recebimento distribuído em todas as contas ou somente nas selecionadas.\r\n- Contas a pagar: saldo por fornecedor e pagamento distribuído em todas as contas ou somente nas selecionadas.\r\n- Período financeiro por emissão ou vencimento, com mês atual por padrão e tratamento de contas sem vencimento.\r\n- Proteção contra reenvio, saldo excedido e seleção de contas de pessoas diferentes, tanto localmente quanto no cliente.\r\n- Atualização do aplicativo disponível na espera de conexão, sem depender do servidor.\r\n\r\nValidação: build de produção, testes de PDV/rede/concorrência/fechamento/caixa e auditoria financeira; fluxos conferidos no Electron com bases isoladas.\r\n\r\nAtualize servidor e clientes para a mesma versão. A atualização do cliente pode ser feita na tela de conexão ou em Menu Gerencial → Atualizações."
+  },
+  {
+   "version": "0.4.3",
+   "title": "v0.4.3 - recibo consolidado e sincronizacao do cliente",
+   "publishedAt": "2026-09-24T18:27:30Z",
+   "notes": "## Novidades\n- Em Contas a receber, o botão **Recibo do cliente** reúne todas as contas pendentes do cliente, inclusive vencimentos fora do filtro atual. O recibo detalha cada saldo e mostra o **Total a receber**.\n- Contas a receber e a pagar agora avisam quando há pendências fora dos filtros. Uma conta recém-criada aparece imediatamente para conferência.\n- A sincronização de mesas no cliente evita que uma gravação antiga reabra uma mesa cancelada ou sobrescreva uma sessão nova. As atualizações de itens usam a mesa confirmada pelo servidor sem recarregar todo o histórico a cada lançamento.\n- O modal do recibo foi ajustado para manter a prévia e os botões de PDF/impressão visíveis.\n\n## Verificação\nCompilação, testes de PDV e rede, e conferência visual do recibo com três contas (incluindo uma parcialmente recebida)."
+  },
+  {
+   "version": "0.4.2",
+   "title": "v0.4.2 - desempenho do cliente e janelas ajustaveis",
+   "publishedAt": "2026-09-24T17:47:39Z",
+   "notes": "## Caixa PDV 0.4.2\n\n- Cliente mais responsivo ao lancar e fechar contas: a tela aguarda a confirmacao da gravacao no servidor, mas impressao e atualizacoes secundarias seguem em segundo plano. O cliente recebe a mesa alterada sem buscar todo o historico a cada operacao; o Historico e os Relatorios continuam carregando os dados completos quando abertos.\n- Caixa e menus gerenciais podem abrir como janela arrastavel e redimensionavel ou em tela inteira. A Aparencia tambem oferece cabecalho compacto para telas pequenas; essas preferencias sao locais a cada computador.\n- Contas a pagar e a receber abrem com o mes atual selecionado. Contas ja excluidas podem ser apagadas definitivamente, mantendo a venda vinculada. Botoes de acao financeiros ficaram um pouco menores.\n- A escolha inicial entre Servidor e Cliente pode ser alterada depois pelo menu Rede.\n\nVerificacoes: build de producao, smoke tests de PDV e rede, e conferencia visual das janelas, filtros e barras financeiras."
+  },
+  {
+   "version": "0.4.1",
+   "title": "v0.4.1 — acabamento do header e Menu Gerencial",
+   "publishedAt": "2026-09-23T00:47:11Z",
+   "notes": "## Ajustes visuais\n\n- Adicionado respiro de 6 px entre a borda esquerda da janela e o cartao do Total do Dia.\n- Relatorios e Configuracoes agora usam botoes com a mesma altura e terminam exatamente na mesma linha.\n- Descricoes do Menu Gerencial ficam limitadas a duas linhas, preservando o alinhamento em resolucoes menores.\n- Menu Gerencial e botao de fechar agora seguem o formato quadrado do Modo Simples.\n\n## Verificacoes\n\n- TypeScript e build de producao aprovados.\n- Smoke tests de PDV e rede aprovados.\n- Conferencia visual confirmou o inicio do cartao do Total em x=6 px e a mesma altura para as colunas do Menu Gerencial.\n\n> Os executaveis ainda nao possuem assinatura digital; o Windows pode exibir o aviso do SmartScreen."
+  },
+  {
+   "version": "0.4.0",
+   "title": "v0.4.0 — interface profissional, financeiro e rede",
+   "publishedAt": "2026-09-23T00:09:52Z",
+   "notes": "## Nova interface profissional\n\n- Header reorganizado com Total do Dia, Venda, Mesas, Caixa e Menu Gerencial.\n- Tema escuro com maior separacao entre areas, filtros, cards e janelas internas.\n- Venda e Mesas permanecem como telas principais; financeiro, relatorios, rede e configuracoes abrem sobre o contexto atual.\n- Menu Gerencial dividido em Cadastros, Financeiro, Relatorios e Configuracoes.\n- Cards de mesa mostram abertura, quantidade de clientes, total e status; filtros usam as cores operacionais.\n\n## Financeiro, caixa e relatorios\n\n- Novas telas profissionais de Contas a receber e Contas a pagar, com filtros, historico e exportacao.\n- Caixa manual opcional com abertura, suprimento, sangria, fechamento, responsavel e justificativa de diferenca.\n- Saldo esperado considera vendas, recebimentos e pagamentos em dinheiro.\n- Relatorios separados para resumo, produtos por categoria, pagamentos, recebimentos, mesas, horarios e auditoria.\n- Exportacao de produtos por categoria pode gerar somente Produto, Categoria e Quantidade, sem valores financeiros.\n- Edicao de fechamento preserva todos os meios de pagamento usados.\n\n## Rede e operacao\n\n- Escolha entre Servidor e Cliente ao iniciar, com opcao de manter o modo como padrao.\n- Cliente pode configurar IP, porta e senha localmente e escolher conexao manual ou automatica.\n- Cliente autorizado acessa os mesmos modulos permitidos pelo servidor; a configuracao de Rede permanece local.\n- Reconexao automatica quando o cliente inicia antes do servidor.\n- Operacoes concorrentes de mesas e submesas receberam controle de revisao e protecao contra duplicidade.\n- Busca de produtos ignora acentos e a busca de mesas reconhece numero exato e quantidade minima de produtos.\n- Entrada pelo teclado numerico substitui o valor sugerido no primeiro digito.\n- Exibicao e ocultacao do Total do Dia agora responde imediatamente enquanto a preferencia e salva em segundo plano.\n\n## Verificacoes\n\n- TypeScript e build de producao aprovados.\n- Smoke tests de PDV, rede, caixa, concorrencia e fechamento simultaneo aprovados.\n- Instalador e versao portatil gerados para Windows x64.\n\n> Os executaveis ainda nao possuem assinatura digital; o Windows pode exibir o aviso do SmartScreen."
+  },
+  {
+   "version": "0.3.53",
+   "title": "v0.3.53 — carrinho comprimido e acréscimos",
+   "publishedAt": "2026-08-30T02:34:54Z",
+   "notes": "## Principais melhorias\n\n- Carrinho pode ser comprimido e descomprimido sem perder a ordem original dos lançamentos.\n- Novos produtos lançados durante o modo comprimido entram imediatamente no agrupamento visual.\n- Indicador Comprimido permanece ao lado da quantidade sem alterar o tamanho do cabeçalho.\n- Removidos ícones, marcador solto e texto redundante de quantidade de lançamentos.\n- Campos Desconto em R$ e Desconto em % aceitam + antes do valor para aplicar acréscimo.\n- Acréscimos preservados no fechamento, recibo, histórico, relatórios e sincronização.\n\n## Verificações\n\n- TypeScript e build de produção aprovados.\n- Smoke test do PDV aprovado.\n- Smoke test de rede aprovado."
+  },
+  {
+   "version": "0.3.52",
+   "title": "v0.3.52 — divisão avançada e totais ajustados",
+   "publishedAt": "2026-08-17T14:32:59Z",
+   "notes": "## Melhorias\n\n- Nova divisao avancada de contas por valor ou por produtos, com nomes, multiplicadores e criacao de submesas.\n- Aproximacao automatica por multiplos de R$ 0,01 a R$ 1,00, mantendo valores equivalentes quando configurado.\n- Retorno ao modal avancado preservando toda a configuracao ao voltar da preparacao dos pagamentos.\n- Pesquisa visual de produtos nas mesas com varios produtos, filtro persistente opcional e contagem completa do catalogo.\n- Recibo da conta acessivel pelo menu do produto antes do pagamento.\n- Ajustes de densidade nas listas de fechamento parcial e no carrinho.\n\n## Correcoes\n\n- Preco unitario original permanece visivel; arredondamentos e edicoes alteram somente o total do lancamento.\n- Corrigido o erro `Total invalido` ao salvar itens rateados ou com total ajustado.\n- Transferencias parciais preservam proporcionalmente o total ajustado.\n- Depois de transferir uma venda, o aplicativo abre a mesa destino e atualiza corretamente o header para Mesas.\n- Corrigidos contraste, botoes + e - e textos auxiliares do modal Dividir produto.\n- Corrigidos espacamentos e estabilidade visual do modal de pesquisa de produtos.\n\n## Validacao\n\n- TypeScript e build de producao aprovados.\n- Smoke test completo do PDV aprovado, incluindo unitario original com total ajustado.\n- Smoke test de rede cliente/servidor aprovado.\n- Instalador, versao portatil e blockmap gerados para Windows x64.\n\nObservacao: os executaveis nao possuem certificado de assinatura de codigo; o Windows pode exibir o aviso do SmartScreen."
+  },
+  {
+   "version": "0.3.51",
+   "title": "v0.3.51 — transferencias de submesas",
+   "publishedAt": "2026-08-10T22:02:12Z",
+   "notes": "## Correcoes\n\n- Identifica claramente a submesa atual no seletor de contas da transferencia.\n- Ao transferir dentro da propria mesa, cria uma submesa temporaria como destino padrao.\n- Respeita a quantidade escolhida no PDV ao adicionar pela consulta de produtos.\n- Remove automaticamente a submesa de origem quando todos os seus itens forem transferidos.\n- Direciona imediatamente para a mesa ou submesa que recebeu os itens e confirma o estado com um snapshot novo.\n- Evita que cliente ou servidor restaurem uma submesa vazia usando estado local antigo.\n\n## Validacao\n\n- Build e verificacao TypeScript aprovados.\n- Smoke test completo do PDV aprovado.\n- Smoke test de rede, cliente/servidor e transferencias aprovado.\n- Instalador, versao portatil e blockmap gerados para Windows x64.\n\nObservacao: os executaveis nao possuem certificado de assinatura de codigo; o Windows pode exibir o aviso do SmartScreen."
+  },
+  {
+   "version": "0.3.50",
+   "title": "v0.3.50 — estabilidade, histórico e densidade do PDV",
+   "publishedAt": "2026-08-08T20:48:29Z",
+   "notes": "## Correções e melhorias\\n\\n- Corrigida a densidade do carrinho: os botões + e - agora alternam visualmente entre ultra, compacto, normal e confortável.\\n- Produtos do carrinho ficaram mais compactos e a tabela permanece visível mesmo vazia.\\n- Corrigido o menu de Módulos em telas menores.\\n- Pesquisa de produtos no Histórico e pesquisa produtos: com múltiplos termos separadas por vírgula.\\n- Cancelamentos de mesas e submesas vazias agora são registrados no Histórico.\\n- Transferências parciais e completas de submesas preservam ou removem a origem corretamente.\\n- Filtros adicionais de movimentação no Histórico.\\n- Identificação local padronizada como Servidor.\\n\\n## Validação\\n\\n- Build completo aprovado.\\n- Smoke test do PDV aprovado.\\n- Smoke test de rede aprovado."
+  },
+  {
+   "version": "0.3.49",
+   "title": "Caixa PDV v0.3.49",
+   "publishedAt": "2026-08-02T16:36:32Z",
+   "notes": "## Transferencias e sincronizacao\n\n- Preserva os nomes das submesas ao transferi-las para outra mesa.\n- Mescla os produtos com submesas existentes no destino sem substituir lancamentos anteriores.\n- Evita duplicacao quando uma transferencia e reenviada depois de oscilacao ou reconexao da rede.\n- Mantem a mesa atual selecionada inicialmente e exige a escolha da conta ou submesa de destino.\n- Abre a mesa que recebeu a transferencia e detecta quando uma mesa foi fechada em outro computador.\n- Impede que o fechamento de uma submesa bloqueie lancamentos nas outras submesas.\n\n## Mesas, pesquisa e historico\n\n- Corrige textos de status que sobrepunham o numero da mesa.\n- Oculta a barra de legenda por padrao, mantendo as opcoes de personalizacao local.\n- Exibe separadamente varias submesas encontradas e permite abri-las diretamente.\n- Fecha o modal de submesas ao clicar fora dele.\n- Oculta o Total filtrado do Historico quando a privacidade estiver ativa.\n- Usa o nome informado para a mesa no Historico e evita repetir a descricao.\n\n## Interface do PDV\n\n- Organiza o carrinho em Produto, Qtde, Unitario e Total, exibindo mais itens por tela.\n- Compacta a lista do fechamento parcial.\n- Corrige contraste e leitura no modal de divisao entre pessoas.\n- Adiciona a opcao de lancar apenas uma parte dividida no carrinho.\n- Corrige cantos do carrinho e do total no Modo Simples.\n- Melhora a exibicao do menu Modulos em telas menores.\n- Remove o salvamento duplicado nas configuracoes de aparencia.\n\n## Validacao\n\n- TypeScript aprovado.\n- Build de producao concluido.\n- Smoke test completo do PDV aprovado.\n- Smoke test de rede aprovado, incluindo transferencia entre submesas, mesclagem, reconexao e idempotencia.\n\n## Downloads\n\n- **Caixa PDV Setup 0.3.49.exe**: instalador recomendado.\n- **Caixa PDV 0.3.49.exe**: versao portatil."
+  },
+  {
+   "version": "0.3.48",
+   "title": "Caixa PDV v0.3.48",
+   "publishedAt": "2026-08-02T00:31:11Z",
+   "notes": "## Alteracao\n\n- Adiciona a opcao **Ocultar legenda de status** nas configuracoes de personalizacao.\n- Ao ativar, remove completamente a barra abaixo das mesas, incluindo textos, cores, icones e o espaco ocupado.\n- Mantem a preferencia salva localmente e separada entre cliente e servidor.\n- Preserva a opcao anterior de exibir somente os indicadores nos cartoes.\n\n## Validacao\n\n- TypeScript aprovado.\n- Build de producao concluido.\n- Smoke test do PDV aprovado.\n\n## Downloads\n\n- **Caixa PDV Setup 0.3.48.exe**: instalador recomendado.\n- **Caixa PDV 0.3.48.exe**: versao portatil."
+  },
+  {
+   "version": "0.3.47",
+   "title": "Caixa PDV v0.3.47",
+   "publishedAt": "2026-08-02T00:18:19Z",
+   "notes": "## Principais novidades\n\n- Padroniza **Clientes**, **Contas a Receber** e **Contas a Pagar** com a mesma estrutura, proporções, filtros, indicadores e painel de detalhes.\n- Evolui o financeiro com cadastro e edição profissional, pagamentos, parcelas/recorrência, auditoria, projeções e exportação CSV.\n- Exibe todos os registros financeiros por padrão e melhora observações, situação e histórico.\n- Melhora a transferência de venda e abre automaticamente a mesa/submesa de destino após concluir.\n- Adiciona preferência local para ocultar descrições dos status das mesas, mantendo indicadores acessíveis.\n- Torna a pesquisa de mesas mais explicativa e corrige o indicador visual de produtos selecionados.\n- Reforça contraste, legibilidade e consistência nos temas claro, escuro e modo simples.\n- Aumenta a estabilidade cliente/servidor com timeout, reconexão, atualização completa e proteção contra duplicidade em operações financeiras.\n\n## Validação\n\n- Build de produção concluído.\n- Smoke test do PDV aprovado.\n- Smoke test de rede, reconexão e operações financeiras aprovado.\n\n## Downloads\n\n- **Caixa PDV Setup 0.3.47.exe**: instalador recomendado.\n- **Caixa PDV 0.3.47.exe**: versão portátil."
+  },
+  {
+   "version": "0.3.46",
+   "title": "Caixa PDV v0.3.46",
+   "publishedAt": "2026-07-26T17:46:37Z",
+   "notes": "Corrige as margens do carrinho nos modos normal e simples. O layout agora usa o grid para distribuir corretamente as colunas, evitando sobra lateral e deslocamento do painel. Mantém o botão Produtos branco com texto e ícone escuros."
+  },
+  {
+   "version": "0.3.45",
+   "title": "Caixa PDV v0.3.45",
+   "publishedAt": "2026-07-26T17:28:35Z",
+   "notes": "Corrige a grade do modo simples para manter o carrinho ao lado dos produtos, com 5 px simétricos de separação e borda. Padroniza a consulta de produtos com contraste e cores legíveis em todos os temas."
+  },
+  {
+   "version": "0.3.44",
+   "title": "Caixa PDV v0.3.44",
+   "publishedAt": "2026-07-26T17:16:31Z",
+   "notes": "Restaura o padrão visual único dos modais em todos os temas, corrige a margem simétrica do carrinho, devolve cantos arredondados ao modo normal, reduz o controle de modo simples, destaca o número da mesa e organiza a criação de submesa temporária dentro dos menus de submesa."
+  },
+  {
+   "version": "0.3.43",
+   "title": "Caixa PDV v0.3.43",
+   "publishedAt": "2026-07-26T17:01:38Z",
+   "notes": "Correção da publicação da interface do PDV. Inclui a margem uniforme do carrinho, número da mesa no modo simples, submesa ampliada, botão Produtos centralizado, barra de título compacta, melhorias de tema claro/escuro e correções de contraste no modal de produtos."
+  },
+  {
+   "version": "0.3.42",
+   "title": "Caixa PDV v0.3.42",
+   "publishedAt": "2026-07-26T16:27:33Z",
+   "notes": "## Principais melhorias\n\n- Corrige sincronizacao de produtos, mesas e Historico, com reconciliacao completa ao reconectar.\n- Corrige transferencias entre submesas, mescla destinos existentes e permite mover para a mesa principal ou outra mesa.\n- Mantem mesa principal e submesas independentes no fechamento e adiciona submesa temporaria em um clique.\n- Adiciona consulta completa de produtos com pesquisa, paginacao, selecao multipla e Shift+clique.\n- Adiciona Modo Simples, interface mais compacta, tema claro com fundo azul suave e barra de titulo integrada.\n- Ajusta Contas a Receber/Pagar, privacidade do Historico/Relatorios e exclusao definitiva.\n- Amplia testes de rede para transferencia interna, envios rapidos, versoes diferentes e sincronizacao apos reconexao.\n\n## Arquivos\n\n- **Caixa PDV Setup 0.3.42.exe**: instalador recomendado.\n- **Caixa PDV 0.3.42.exe**: versao portatil.\n\n> O aplicativo ainda nao possui certificado de assinatura digital; o Windows pode exibir um aviso de seguranca ao abrir o instalador."
+  },
+  {
+   "version": "0.3.41",
+   "title": "Caixa PDV v0.3.41",
+   "publishedAt": "2026-07-26T03:54:02Z",
+   "notes": "## Caixa PDV v0.3.41\n\n### Cabeçalho e módulos\n\n- Removido o limite de módulos fixados no cabeçalho.\n- Venda, Mesas e Histórico agora entram em **Módulos** quando não estão fixados.\n- Qualquer atalho fixado desaparece automaticamente do menu **Módulos**.\n- O botão **Módulos** desaparece quando todos os módulos disponíveis estão fixados.\n- É possível deixar todos os módulos no menu, sem nenhum atalho fixado.\n- **Ajustes** fica isolado no canto direito quando fixado.\n- Cabeçalho cheio usa uma disposição compacta e continua em uma única linha.\n- **Visão geral** não quebra mais em duas linhas.\n\n### Busca de mesas\n\n- Corrigido o foco da pesquisa para acompanhar exatamente a borda externa do campo.\n- Removida a segunda borda visual que aparecia dentro da caixa no tema escuro.\n\n### Validação\n\n- Build e empacotamento Windows concluídos.\n- Testes de PDV, banco, rede, reconexão e protocolo de versão aprovados.\n- Todas as combinações do cabeçalho foram verificadas: padrão, somente Ajustes, nenhum módulo e todos os módulos fixados."
+  },
+  {
+   "version": "0.3.40",
+   "title": "Caixa PDV v0.3.40",
+   "publishedAt": "2026-07-26T03:38:39Z",
+   "notes": "## Caixa PDV v0.3.40\n\nEsta versão reúne melhorias de operação, sincronização, impressão e organização da interface.\n\n### Mesas e operação\n\n- Busca por número da mesa ou nome da submesa diretamente antes dos filtros do mapa.\n- A busca por submesa mantém visível a mesa principal correspondente.\n- Transferência de mesas e submesas mais consistente, com seleção do destino e abertura automática após transferir.\n- Proteção contra respostas antigas de salvamento, evitando produtos que piscavam ou desapareciam.\n- Mais produtos visíveis no carrinho e listas de transferência mais compactas.\n- Cores das mesas ajustadas: somente submesas em roxo; mesa principal com submesas em rosa.\n- Foco automático ao criar submesa, destaque ao passar o mouse e cancelamento por mesa/submesa.\n\n### Rede e estabilidade\n\n- Sincronização completa de lançamentos, mesas, submesas, produtos e Histórico após reconectar.\n- Fila para alterações de mesa feitas durante indisponibilidade temporária.\n- Bloqueio de conexão entre versões diferentes, com orientação para atualizar.\n- Uma única instância do aplicativo por computador.\n- Verificação diária de novas versões.\n\n### Financeiro e histórico\n\n- Contas a pagar padronizado com Contas a receber e fluxo completo de pagamentos.\n- Pagamentos parciais mantêm nome, origem, forma de pagamento e vínculo com a mesa.\n- Histórico abre no dia atual e Relatórios no mês atual.\n- Dashboard, cadastro detalhado de produtos, custo, venda e estoque.\n\n### Impressão e interface\n\n- Personalização de largura do papel, margens e tamanhos de 58 mm e 80 mm.\n- Destino de impressão persistente entre cliente e servidor.\n- Opção de abrir o recibo automaticamente após finalizar uma conta.\n- Header com dimensões idênticas em Venda, Mesas, Histórico e demais módulos.\n- Ícones fixos em 18 px, inclusive Histórico no cliente.\n- Temas simplificados para Claro e Escuro.\n\n### Validação\n\n- Build e empacotamento Windows concluídos.\n- Testes de PDV, banco, pagamentos, transferências, salvamentos rápidos, impressão remota e reconexão completa aprovados."
+  },
+  {
+   "version": "0.3.39",
+   "title": "Caixa PDV v0.3.39",
+   "publishedAt": "2026-07-23T19:25:09Z",
+   "notes": "Novidades: menu completo de calibracao para bobinas 58 mm, 80 mm e papel personalizado; fonte e margens esquerda, direita, superior e inferior em milimetros; presets de 58 mm e 80 mm; pre-visualizacao alinhada com a impressao; altura dinamica para reduzir cortes; configuracoes persistidas e compartilhadas com clientes autorizados. Validado com smoke:pdv, smoke_network e npm run dist."
+  },
+  {
+   "version": "0.3.38",
+   "title": "Caixa PDV v0.3.38",
+   "publishedAt": "2026-07-22T21:33:48Z",
+   "notes": "## Caixa PDV v0.3.38\n\nEsta versao refina a impressao termica, a descoberta dos clientes e a exibicao de quantidades e pesos.\n\n### Principais mudancas\n- Recibo de 80 mm usa area util de 72 mm, com margens seguras de 4 mm em cada lado.\n- Valores e colunas do recibo permanecem dentro da area imprimivel da bobina.\n- O servidor identifica o computador cliente imediatamente ao conectar, sem exigir uma primeira impressao.\n- Impressoes servidor para cliente transportam nome da loja, logotipo, documento, endereco, rodape e configuracoes do recibo.\n- Quantidades e pesos sao normalizados e exibidos com no maximo tres casas decimais em todo o PDV.\n- A quantidade persistida de produtos por peso acompanha o valor em gramas sem sequencias como 2.00001.\n- A previa de configuracao usa o titulo Modelo do recibo para ficar mais clara.\n\n### Validacao\n- TypeScript/typecheck aprovado.\n- Build de producao aprovado.\n- Smoke test do PDV aprovado, incluindo peso normalizado sem alterar o valor final.\n- Smoke test de rede aprovado, incluindo conexao/desconexao imediata e envio da identidade do servidor para impressao remota.\n- Instalador e versao portatil gerados com sucesso.\n\n### Arquivos\n- `Caixa PDV Setup 0.3.38.exe`: instalador recomendado.\n- `Caixa PDV 0.3.38.exe`: versao portatil.\n\nPara bobina de 80 mm, mantenha o driver do Windows configurado para papel continuo/recibo de 80 mm."
+  },
+  {
+   "version": "0.3.37",
+   "title": "Caixa PDV v0.3.37",
+   "publishedAt": "2026-07-22T19:56:31Z",
+   "notes": "## Caixa PDV v0.3.37\n\nEsta versao corrige a impressao termica e completa a sincronizacao das configuracoes permitidas entre cliente e servidor.\n\n### Principais mudancas\n- Ajustes operacionais e de impressao feitos por um cliente autorizado agora sao gravados no servidor.\n- Permissao renomeada para deixar claro que o cliente pode editar configuracoes do servidor.\n- Impressao compativel nos quatro sentidos: servidor local, servidor para cliente, cliente local e cliente para servidor.\n- Destino de impressao memorizado por computador, inclusive depois de fechar ou reconectar.\n- Impressao termica envia largura fisica de 80 mm, altura dinamica, orientacao vertical, escala de 100% e margens zeradas ao driver do Windows.\n- Protecao mantida para arquivos, backup, conexao, configuracoes avancadas e permissoes sensiveis.\n\n### Validacao\n- TypeScript/typecheck aprovado.\n- Build de producao aprovado.\n- Smoke test do PDV aprovado.\n- Smoke test de rede aprovado, incluindo bloqueio sem permissao e salvamento remoto autorizado.\n- Instalador e versao portatil gerados com sucesso.\n\n### Arquivos\n- `Caixa PDV Setup 0.3.37.exe`: instalador recomendado.\n- `Caixa PDV 0.3.37.exe`: versao portatil.\n\nObservacao: para bobina termica, selecione Bobina 80 mm no aplicativo e papel continuo/recibo de 80 mm no driver do Windows. A impressao fisica ainda depende da configuracao e area imprimivel do modelo instalado."
+  },
+  {
+   "version": "0.3.36",
+   "title": "Caixa PDV v0.3.36",
+   "publishedAt": "2026-07-22T06:19:45Z",
+   "notes": "## Caixa PDV v0.3.36\n\nEsta versao consolida a evolucao do PDV local em um unico aplicativo.\n\n### Principais mudancas\n- Clientes e contas a receber com historico, recebimentos e recibos.\n- Recibos nao fiscais configuraveis, visualizacao interna, PDF e impressao local/remota.\n- Permissoes de impressao por cliente e configuracoes de recibo definidas pelo servidor.\n- Historico, relatorios e Excel integrados com vendas, mesas e pagamentos.\n- Melhorias em mesas, submesas, pagamentos parciais e correcoes de formas de pagamento.\n- Acao contextual para reservar, cancelar reserva ou liberar mesa.\n- Revisao visual de modais, ajustes, temas e responsividade.\n- Melhorias de estabilidade, persistencia e sincronizacao de rede.\n\n### Validacao\n- TypeScript/typecheck aprovado.\n- Build de producao aprovado.\n- Smoke test do PDV aprovado.\n- Smoke test de rede aprovado.\n- Instalador e versao portatil gerados com sucesso.\n\n### Arquivos\n- `Caixa PDV Setup 0.3.36.exe`: instalador recomendado.\n- `Caixa PDV 0.3.36.exe`: versao portatil.\n\nObservacao: a impressao fisica depende do servico Spooler do Windows estar ativo e da impressora estar instalada no computador escolhido."
+  },
+  {
+   "version": "0.3.35",
+   "title": "Caixa PDV v0.3.35",
+   "publishedAt": "2026-07-18T20:10:14Z",
+   "notes": "## Principais correcoes\n- fechamento da submesa ativa sem encerrar a mesa principal\n- quantidade de pessoas e aproximacao preservadas no fechamento\n- aproximacao configuravel em Operacao (sem aproximacao, 0,05, 0,10, 0,25, 0,50 ou 1,00)\n- cancelamento de mesa registrado no Historico sem entrar no faturamento ou Excel\n- troco preservado no Historico e removido da exportacao Excel\n- lancamento pelo botao + lembra o modo e diferencia Venda, Mesa e Onibus\n- relatorios de produtos ignoram lancamentos antigos genericos\n- preco original e final aparecem no carrinho quando houver ajuste\n- periodos do Historico e Relatorios organizados em Planilha e backup\n- estados e filtros das mesas com cores mais nitidas\n- cabecalho estabilizado entre as abas\n\n## Validacao\n- typecheck concluido\n- smoke PDV concluido\n- smoke de rede concluido\n- instalador e versao portatil gerados"
+  },
+  {
+   "version": "0.3.34",
+   "title": "Contabilizador Caixa v0.3.34",
+   "publishedAt": "2026-07-18T02:54:45Z",
+   "notes": "## Conciliação dos relatórios\n\n- O total dos produtos agora recebe proporcionalmente os descontos gerais do fechamento.\n- A soma dos produtos passa a fechar exatamente com o total vendido líquido.\n- Descontos continuam visíveis por produto para conferência.\n- A categoria técnica **Histórico antigo** foi removida dos filtros e rankings de categorias.\n- Nenhuma venda ou valor armazenado foi alterado; a correção é somente na apuração do relatório.\n\n## Validação\n\n- Teste de conciliação aprovado.\n- Build e typecheck concluídos.\n- Smoke test do PDV aprovado.\n- Smoke test de rede aprovado."
+  },
+  {
+   "version": "0.3.33",
+   "title": "Contabilizador Caixa v0.3.33",
+   "publishedAt": "2026-07-18T02:40:17Z",
+   "notes": "## Relatórios mais claros\n\n- O indicador principal agora informa **Total vendido líquido**.\n- A aba Produtos mostra **Total dos itens** separadamente.\n- Descontos gerais aplicados no fechamento são exibidos como a explicação da diferença entre produtos e total líquido.\n- A tabela de produtos usa uma nomenclatura mais precisa para evitar confusão.\n\n## Validação\n\n- Typecheck e build de produção concluídos.\n- Smoke test do PDV aprovado.\n- Smoke test de rede aprovado."
+  },
+  {
+   "version": "0.3.32",
+   "title": "Contabilizador Caixa v0.3.32",
+   "publishedAt": "2026-07-18T02:30:26Z",
+   "notes": "## Correção principal\n\n- O aplicativo agora aparece como **Caixa PDV** na pesquisa e no Menu Iniciar do Windows.\n- A atualização remove atalhos antigos com os nomes Contabilizador Caixa e Contabilizador DataCaixa.\n- O caminho técnico do executável e o AppUserModelID foram preservados para manter compatibilidade com atualizações e itens fixados.\n\n## Validação\n\n- Build de produção concluído.\n- Smoke test do PDV aprovado.\n- Smoke test de rede aprovado."
+  },
+  {
+   "version": "0.3.31",
+   "title": "Contabilizador Caixa v0.3.31",
+   "publishedAt": "2026-07-18T02:19:16Z",
+   "notes": "## Ajustes\n\n- Navegacao direcional real entre as formas de pagamento.\n- Enter continua confirmando a forma destacada e Esc retorna com seguranca.\n- Nome e preco dos produtos ficaram mais proximos nos cards de uma linha, preservando nomes longos.\n- Margens de Historico, Relatorios, Rede e Ajuste alinhadas ao ritmo visual de Venda e Mesas.\n- Textos de Fechar total, Fechar parcial e Voltar centralizados sem interferencia dos atalhos.\n- Salvamento de Mesas integrado ao botao padrao Salvar configuracoes.\n- Identidade do Windows preservada para manter o aplicativo fixado na barra de tarefas.\n\n## Validacao\n\n- Build de producao aprovado.\n- Smoke PDV aprovado.\n- Smoke de rede aprovado."
+  },
+  {
+   "version": "0.3.30",
+   "title": "Contabilizador Caixa v0.3.30",
+   "publishedAt": "2026-07-18T01:31:10Z",
+   "notes": "## Destaques\n\n- Identidade de instalacao estabilizada como Contabilizador Caixa para preservar o aplicativo fixado na barra de tarefas durante atualizacoes.\n- AppUserModelID do Windows definido explicitamente e mantido entre versoes.\n- Relatorios mais completos, com visoes de vendas, produtos, pagamentos e exportacoes organizadas.\n- Historico, filtros, detalhes e modais revisados para melhor leitura nos temas.\n- Backup diario e configuracoes de exportacao aprimorados.\n- Polimento visual integrado em Venda, Mesas, Ajustes e modais.\n- Rede preservada nesta rodada; smoke de rede aprovado.\n\n## Validacao\n\n- Build de producao aprovado.\n- Smoke PDV aprovado.\n- Smoke de rede aprovado.\n\nOs downloads desta release foram substituidos pelos pacotes corrigidos."
+  },
+  {
+   "version": "0.3.29",
+   "title": "Contabilizador Caixa v0.3.29",
+   "publishedAt": "2026-07-17T20:00:05Z",
+   "notes": "﻿Esta versao refina a operacao do PDV e reorganiza os ajustes sem separar o aplicativo em modulos diferentes.\n\nPrincipais alteracoes:\n- cabecalho de Venda e Mesas mais compacto, com pesquisa mantida em uma unica linha;\n- cards de produtos reorganizados para aproximar nome, categoria e preco sem sobreposicao;\n- nova configuracao de Produtos com visualizacao de todos os itens, pesquisa e filtros por categoria e estado;\n- secoes separadas para Produtos, Categorias, Adicionais e Importacao;\n- configuracao de Mesas reorganizada em Mesas, Aparencia, Operacao e Dados/Excel;\n- alteracoes de configuracao ficam em rascunho e somente sao gravadas ao clicar em Salvar alteracoes;\n- exclusao segura de produtos: itens sem uso sao removidos e itens vinculados a vendas sao arquivados, preservando o historico;\n- melhorias de contraste nos temas claro, escuro e DataCaixa;\n- correcao de indicadores numericos indevidos nos status dos produtos.\n\nValidacoes executadas:\n- typecheck;\n- build de producao;\n- smoke test do PDV;\n- smoke test de rede;\n- verificacao visual em 1366x768;\n- geracao do instalador e da versao portatil."
+  },
+  {
+   "version": "0.3.28",
+   "title": "Contabilizador Caixa v0.3.28",
+   "publishedAt": "2026-07-16T05:05:04Z",
+   "notes": "Esta versao parte da v0.3.27, sem o Assistente, e melhora a atualizacao do PDV entre servidor e clientes.\n\nPrincipais alteracoes:\n- atualizacao automatica de mesas, itens, valores, historico, relatorios e total do dia;\n- eventos em tempo real com recuperacao automatica a cada 3 segundos caso algum aviso de rede seja perdido;\n- vendas diretas do cliente registradas no servidor com protecao contra duplicidade;\n- preferencia local para ajustar a fonte dos produtos entre 10 e 20 px;\n- preferencias visuais locais do cliente preservadas sem permitir alterar regras do servidor.\n\nValidacoes executadas:\n- typecheck;\n- build de producao;\n- smoke test do PDV;\n- smoke test de rede;\n- geracao do instalador e da versao portatil."
+  },
+  {
+   "version": "0.3.27",
+   "title": "Contabilizador Caixa v0.3.27",
+   "publishedAt": "2026-07-13T03:37:50Z",
+   "notes": "## Destaques\n- Fechamentos parciais e total consolidados por sessao da mesa.\n- Pagamentos mistos preservados e separados por forma no historico e no Excel.\n- Correcao e edicao de pagamentos parciais ja registrados.\n- Mesa totalmente paga por parciais pode ser concluida corretamente.\n- Novo relatorio detalhado de produtos vendidos, com categoria, quantidade, valor medio e faturamento.\n- Modo Onibus integrado a vendas, historico, relatorios e exportacao.\n- Mais opcoes de densidade e melhor aproveitamento do carrinho em telas menores.\n- Estado visual consistente para botoes desativados, incluindo Cancelar.\n- Ajustes de layout, modais, temas e configuracoes de produtos/mesas.\n\n## Validacao\n- Smoke PDV aprovado.\n- Smoke de rede aprovado.\n- TypeScript e build de producao aprovados.\n- Instalador e versao portatil gerados com sucesso."
+  },
+  {
+   "version": "0.3.26",
+   "title": "Contabilizador Caixa v0.3.26",
+   "publishedAt": "2026-07-12T22:37:14Z",
+   "notes": "## Correcoes principais\n\n- Corrige o efeito em que produtos da mesa sumiam e reapareciam durante o salvamento.\n- Mantem o carrinho local estavel ate o banco ou servidor confirmar o snapshot atualizado.\n- Remove o bloqueio que descartava cliques rapidos repetidos no mesmo produto.\n- Preserva exatamente o valor final informado em produtos vendidos por peso.\n- Mantem os gramas como referencia calculada, sem recalcular o total do item.\n- Corrige alteracao de preco de produto por peso para editar o valor final do lancamento.\n- Preserva a precisao de quantidades medidas no fechamento parcial e total.\n\n## Validacao\n\n- TypeScript e build de producao aprovados.\n- Smoke test do PDV aprovado.\n- Smoke test de rede aprovado.\n- Instalador e versao portatil para Windows gerados com sucesso."
+  },
+  {
+   "version": "0.3.25",
+   "title": "Contabilizador Caixa v0.3.25",
+   "publishedAt": "2026-07-12T22:06:46Z",
+   "notes": "## Correcao critica de mesas\\n- Impede snapshots antigos de substituir itens que acabaram de ser lancados localmente.\\n- Separa alteracoes locais de atualizacoes recebidas, evitando o ciclo de produtos aparecendo e sumindo.\\n- Mantem a base direta de conexao e salvamento da v0.3.13.\\n\\n## Validacao\\n- typecheck\\n- smoke:pdv\\n- smoke:network\\n- build e empacotamento Windows"
+  },
+  {
+   "version": "0.3.24",
+   "title": "Contabilizador Caixa v0.3.24",
+   "publishedAt": "2026-07-12T21:46:52Z",
+   "notes": "## Correcoes\\n- Corrige a fila de salvamento das mesas para evitar que lancamentos desaparecam.\\n- Melhora o fluxo de fechamento parcial, mantendo itens pagos bloqueados e listando pagamentos anteriores.\\n- Adiciona atalhos Enter/Esc no cancelamento de mesa e no Historico.\\n- Compacta Venda e Mesas e melhora a rolagem do carrinho e dos detalhes do Historico.\\n\\n## Validacao\\n- typecheck\\n- smoke:pdv\\n- smoke:network"
+  },
+  {
+   "version": "0.3.23",
+   "title": "Contabilizador Caixa v0.3.23",
+   "publishedAt": "2026-07-12T17:14:13Z",
+   "notes": "Release de teste com correcoes de sincronizacao de mesas, catalogo da Venda no cliente, fechamento parcial, protecao contra confirmacao duplicada, peso com valor final exato e layout mais compacto."
+  },
+  {
+   "version": "0.3.22",
+   "title": "Contabilizador Caixa v0.3.22",
+   "publishedAt": "2026-07-12T12:19:26Z",
+   "notes": "Restaura o fluxo de rede direto usado na versao 0.3.13 para as mesas: abrir mesa, enviar itens e recarregar. Remove o bloqueio offline, polling continuo, fila concorrente e confirmacoes extras que estavam impedindo o cliente de trabalhar. Produtos e configuracoes continuam bloqueados no cliente por seguranca."
+  },
+  {
+   "version": "0.3.21",
+   "title": "Contabilizador Caixa v0.3.21",
+   "publishedAt": "2026-07-12T12:02:14Z",
+   "notes": "Corrige o salvamento remoto das mesas no fluxo real do cliente. Cada envio agora recebe a mesa efetivamente gravada pelo SQLite do servidor, e o cliente ignora confirmacoes antigas para evitar que um carrinho novo seja substituido. Inclui validacao dessa confirmacao no teste de rede."
+  },
+  {
+   "version": "0.3.20",
+   "title": "Contabilizador Caixa v0.3.20",
+   "publishedAt": "2026-07-12T11:46:14Z",
+   "notes": "Estabiliza o sincronismo das mesas no cliente: envios em fila, preservacao do carrinho em falhas e reenvio automatico de pendencias. Corrige a grade para respeitar 5 a 10 produtos por linha, amplia o redimensionamento do carrinho em telas pequenas, adiciona confirmacao de pagamento configuravel e melhora a rolagem do detalhe de venda no Historico."
+  },
+  {
+   "version": "0.3.19",
+   "title": "Contabilizador Caixa v0.3.19",
+   "publishedAt": "2026-07-12T04:50:08Z",
+   "notes": "Corrige definitivamente o fluxo de produtos por peso: o valor final informado permanece exato no carrinho, no banco e no fechamento. Os gramas continuam sendo recalculados e exibidos automaticamente a partir do valor por kg/g, mas editar os gramas nao altera o valor final. Inclui os ajustes de carrinho, teclado e modais da rodada anterior."
+  },
+  {
+   "version": "0.3.18",
+   "title": "Contabilizador Caixa v0.3.18",
+   "publishedAt": "2026-07-12T04:43:49Z",
+   "notes": "Corrige o fluxo de produtos vendidos por peso: o valor final informado e preservado exatamente no carrinho, no banco e no fechamento, enquanto os gramas podem ser recalculados e exibidos como informacao. Inclui divisor ajustavel do carrinho, navegacao por teclado nos pagamentos, melhorias de contraste e rolagem nos modais e confirmacao de saida da venda."
+  },
+  {
+   "version": "0.3.17",
+   "title": "Contabilizador Caixa v0.3.17",
+   "publishedAt": "2026-07-12T03:47:02Z",
+   "notes": "## Correcao de entrega e PDV\\n\\n- A release agora inclui instalador e versao portatil de verdade.\\n- Controles - e + do tamanho dos itens do carrinho mais visiveis.\\n- Cards de produtos ajustados para telas estreitas, sem nome sobrepondo preco.\\n- Criacao de submesa persistida imediatamente, inclusive submesa vazia.\\n- Edicao de preco de produto por peso passa a alterar o valor final do item.\\n- Lancamento avulso inclui Mesa avulsa, Onibus e ajuste de valor.\\n- Smoke de rede agora valida submesas enviadas pelo cliente para o servidor.\\n\\nChecks: npm run build; node scripts/smoke_network.mjs; node scripts/smoke_pdv.mjs; npm run dist."
+  },
+  {
+   "version": "0.3.16",
+   "title": "Contabilizador Caixa v0.3.16",
+   "publishedAt": "2026-07-12T03:28:42Z",
+   "notes": "## PDV local\\n\\n- Redimensionamento das areas de categorias/produtos e produtos/carrinho com proporcao salva por computador.\\n- Salvamento de mesas pelo cliente remoto verificado com smoke de rede.\\n- Fechamento de mesa, pagamentos, submesas, transferencia parcial e idempotencia verificados com smoke do PDV.\\n- Protecao contra duplo lancamento do ultimo produto mantida.\\n- Plano de implementacao atualizado com itens concluidos e pendencias de validacao manual.\\n\\nChecks: npm run build; node scripts/smoke_network.mjs; node scripts/smoke_pdv.mjs"
+  },
+  {
+   "version": "0.3.15",
+   "title": "Contabilizador Caixa v0.3.15",
+   "publishedAt": "2026-07-11T16:47:18Z",
+   "notes": "## Fluxo rapido, teclado e seguranca do PDV\n\n- Enter confirma fechamento em dois passos; setas escolhem Fechar total, parcial ou voltar. F1/F2 acionam fechamento; F1 a F6 escolhem pagamentos.\n- Peso e valor usam Enter, campos selecionam o conteudo ao focar e o calculo por kg permanece pelo valor final informado.\n- Protege o carrinho da Venda ao mudar de aba; sair exige confirmar o cancelamento.\n- Pesquisa limpa apos lancar produto, item selecionado acompanha a rolagem e ha protecao contra clique duplicado imediato.\n- Divisores arrastaveis para carrinho e categorias; configuracao de A-Z/Z-A e ate 10 itens por linha.\n- Observacoes aparecem no card da mesa, ha registro avulso no botao + e clientes podem ser bloqueados de operar mesas offline por configuracao do servidor.\n- Importacao Cose inclui COCA MINI por R$ 5,00."
+  },
+  {
+   "version": "0.3.14",
+   "title": "Contabilizador Caixa v0.3.14",
+   "publishedAt": "2026-07-11T16:21:25Z",
+   "notes": "## Correcao operacional do PDV\n\n- Corrige o cliente conectado para seguir o modo PDV do servidor e carregar Venda/Mesas pelo mesmo fluxo.\n- Bloqueia alteracoes de produtos e regras do PDV feitas pelo cliente remoto.\n- Corrige atualizacao de mesas, fechamento parcial, transferencia e sincronizacao de tabelas abertas.\n- Mantem valores exatos em vendas de R$ 2,00 e adiciona testes de regressao para catalogo e pagamentos.\n- Barra fixa preserva os limites salvos ao reabrir; painel PDV agora permite redimensionar o carrinho pelo divisor central.\n- Melhora modais de peso/pagamento, Enter com confirmacao em dois passos, avisos temporizados, observacoes e legibilidade das mesas/produtos."
+  },
+  {
+   "version": "0.3.13",
+   "title": "Contabilizador Caixa v0.3.13",
+   "publishedAt": "2026-07-11T11:14:02Z",
+   "notes": "Melhora o fechamento parcial e misto de mesas, preserva itens pagos, registra troco e descricao de pagamento, separa pagamentos no Excel, aperfeicoa complementos e evita duplicacao na reimportacao Cose Dell Abadia."
+  },
+  {
+   "version": "0.3.12",
+   "title": "Contabilizador Caixa v0.3.12",
+   "publishedAt": "2026-07-11T00:59:14Z",
+   "notes": "Versao recomendada da correcao de separacao entre modos. Em cliente remoto classico, Barra fixa continua local para tema, posicao, tamanho e trava; Barra rapida aparece somente quando o servidor permite personalizacao. Inclui as correcoes de modos, submesas, contraste e pagamentos separados da v0.3.11."
+  },
+  {
+   "version": "0.3.11",
+   "title": "Contabilizador Caixa v0.3.11",
+   "publishedAt": "2026-07-11T00:52:49Z",
+   "notes": "Correcao de separacao entre os modos PDV e Classico. Restaura a configuracao completa da barra fixa e barra rapida no modo Classico, devolve o botao de abrir barra ao topo, reorganiza submesas em um seletor compacto, melhora contraste visual e separa Debito/Credito em historico, relatorios e Excel."
+  },
+  {
+   "version": "0.3.10",
+   "title": "Contabilizador Caixa v0.3.10",
+   "publishedAt": "2026-07-11T00:07:00Z",
+   "notes": "Versão com as correções mais recentes do PDV integrado, confirmações em modais, ajustes de proporção e configurações do PDV, preservando a estrutura do aplicativo existente."
+  },
+  {
+   "version": "0.3.8",
+   "title": "Contabilizador Caixa v0.3.8",
+   "publishedAt": "2026-07-10T15:49:40Z",
+   "notes": "Release de estabilizacao do PDV integrado.\n\nInclui integracao de Venda e Mesas com Historico, Relatorios e Excel; fechamento parcial/total; pagamentos mistos; backup SQLite; sincronizacao remota de mesas; edicao remota de produtos e modo legado preservado.\n\nArquivos: instalador NSIS, versao portatil e latest.yml."
+  },
+  {
+   "version": "0.3.7",
+   "title": "v0.3.7",
+   "publishedAt": "2026-07-08T19:48:12Z",
+   "notes": "Correcoes no modal de fechamento parcial: remove pre-selecao automatica de itens, corrige sobreposicao do input de quantidade com o preco, e ao voltar do pagamento restaura os itens que estavam selecionados."
+  },
+  {
+   "version": "0.3.6",
+   "title": "v0.3.6",
+   "publishedAt": "2026-07-08T16:18:35Z",
+   "notes": "Correcoes no modal de fechamento parcial: remove pre-selecao automatica de itens, corrige sobreposicao do input de quantidade com o preco, e ao voltar do pagamento restaura os itens que estavam selecionados."
+  },
+  {
+   "version": "0.3.5",
+   "title": "v0.3.5",
+   "publishedAt": "2026-07-08T16:10:00Z",
+   "notes": "Grid de produtos configurável (4/5/6/7 por linha nas configurações), peso padrão de 1000g em produtos de kg, fechamento parcial com edição de quantidade por item, e botão de voltar da tela de pagamento para seleção de itens parciais."
+  },
+  {
+   "version": "0.3.4",
+   "title": "v0.3.4",
+   "publishedAt": "2026-07-08T15:53:29Z",
+   "notes": "Correcao de contraste de textos e inputs nos modais de transferencia para o tema escuro datacaixa-dark, e adicao de opcao para restaurar (cancelar o cancelamento) lancamentos no historico."
+  },
+  {
+   "version": "0.3.3",
+   "title": "v0.3.3",
+   "publishedAt": "2026-07-08T15:44:53Z",
+   "notes": "Melhorias nos modais de transferencia, focagem padrao no valor final para itens de balanca (KG) e correcao do CRUD de historico para vendas do PDV local."
+  },
+  {
+   "version": "0.3.2",
+   "title": "v0.3.2",
+   "publishedAt": "2026-07-08T15:24:22Z",
+   "notes": "Integrar PDV local com mesas e relatorios"
+  },
+  {
+   "version": "0.3.1",
+   "title": "v0.3.1 - PDV como modulo do app existente",
+   "publishedAt": "2026-07-07T00:22:43Z",
+   "notes": "## Correcao importante\nEsta versao restaura o Contabilizador Caixa antigo como interface principal. O PDV novo continua disponivel, mas agora entra como modulo/aba **PDV** dentro do aplicativo existente, sem substituir o fluxo antigo.\n\n## O que mudou em relacao a v0.3.0\n- App abre novamente na estrutura antiga: Caixa, Historico, Relatorios, Rede e Ajustes.\n- Modulo PDV novo fica embutido em uma aba propria.\n- Dados antigos em `ledger.json` e configuracoes antigas continuam preservados.\n- SQLite do PDV segue separado em `pdv.sqlite`.\n\n## Validacao\n- `npm run smoke:pdv`\n- `npm run dist`\n\nObservacao: binarios Windows sem assinatura de codigo; o Windows pode mostrar aviso SmartScreen."
+  },
+  {
+   "version": "0.3.0",
+   "title": "v0.3.0 - Remake PDV local",
+   "publishedAt": "2026-07-07T00:09:45Z",
+   "notes": "## Destaques\n- Novo PDV local com SQLite (pdv.sqlite) como fonte principal.\n- Venda direta, mesas, submesas/comandas, fechamento total/parcial e pagamentos multiplos.\n- Produtos e categorias com preset Cose Dell Abadia, importacao XLSX e configuracao de adicionais/complementos.\n- Historico detalhado, relatorios e exportacao Excel com abas Resumo, Vendas, Itens e Pagamentos.\n- Backup automatico antes de migracoes/importacoes e backup de seguranca para atualizar a partir das versoes antigas.\n## Validacao\n- \npm run smoke:pdv\n- \npm run dist\nObservacao: binarios Windows sem assinatura de codigo; o Windows pode mostrar aviso SmartScreen."
+  },
+  {
+   "version": "0.2.37",
+   "title": "v0.2.37 - Barra fixa resiliente a quedas do WebSocket",
+   "publishedAt": "2026-07-03T23:31:07Z",
+   "notes": "## Correcao: Barra fixa nao perde sessao remota apos queda do WebSocket\n\n### Problema\nA barra fixa (janela fixada) perdia a sessao remota apos o primeiro envio bem-sucedido ao servidor. O handler `onclose` do WebSocket limpava a sessao salva e voltava ao modo local em qualquer fechamento de conexao, mesmo involuntario. Isso fazia com que o segundo envio ja nao tivesse \"memoria\" do servidor.\n\n### Solucao\n- **Nao apaga mais a sessao salva** quando a conexao cai sozinha (queda involuntaria)\n- **Tenta reconectar automaticamente** apos 1.2s se a janela for a barra fixa e a sessao ainda estiver armazenada\n- **Desconexao manual** (acao do usuario) continua limpando a sessao completamente como antes\n- **Timer de reconexao** e cancelado ao abrir novo socket ou no cleanup do componente, evitando vazamento de memoria\n\n### Impacto\nA barra fixa nao deve mais `desistir` do servidor apos um envio bem-sucedido. Se a queda continuar ocorrendo, o proximo passo seria investigar se o WebSocket esta sendo encerrado pelo servidor ou por alguma troca de estado na janela."
+  },
+  {
+   "version": "0.2.36",
+   "title": "v0.2.36",
+   "publishedAt": "2026-07-03T22:37:41Z",
+   "notes": "Fix da barra fixa remota.\n\n- Evita fallback silencioso para salvamento local quando a barra fixa perde a sessao remota.\n- Preserva a sessao salva durante tentativas automaticas de reconexao.\n- Build e empacotamento validados antes da publicacao."
+  },
+  {
+   "version": "0.2.35",
+   "title": "v0.2.35",
+   "publishedAt": "2026-07-03T21:33:52Z",
+   "notes": "Atualizacao focada em estabilidade da barra fixa conectada ao servidor.\n\n- A barra fixa tenta recuperar a sessao remota salva antes de cair para o modo local.\n- O envio usa a sessao resolvida na hora, evitando mandar apenas para o PC local quando o cliente ja esta conectado.\n- Versao alinhada para teste e publicacao: 0.2.35."
+  },
+  {
+   "version": "0.2.34",
+   "title": "v0.2.34",
+   "publishedAt": "2026-07-03T20:50:15Z",
+   "notes": "Fix pinned bar remote session."
+  },
+  {
+   "version": "0.2.33",
+   "title": "v0.2.33",
+   "publishedAt": "2026-07-03T18:32:06Z",
+   "notes": "**Full Changelog**: https://github.com/OtavioBiazzi/aplicativo-contabilizador/compare/v0.2.32...v0.2.33"
+  },
+  {
+   "version": "0.2.32",
+   "title": "v0.2.32",
+   "publishedAt": "2026-07-03T18:26:18Z",
+   "notes": "**Full Changelog**: https://github.com/OtavioBiazzi/aplicativo-contabilizador/compare/v0.2.31...v0.2.32"
+  },
+  {
+   "version": "0.2.31",
+   "title": "v0.2.31",
+   "publishedAt": "2026-07-03T18:13:59Z",
+   "notes": "**Full Changelog**: https://github.com/OtavioBiazzi/aplicativo-contabilizador/compare/v0.2.30...v0.2.31"
+  },
+  {
+   "version": "0.2.30",
+   "title": "v0.2.30",
+   "publishedAt": "2026-07-03T17:51:34Z",
+   "notes": "## v0.2.30\n\nHotfix focado nos bugs mais perigosos de data/Excel:\n\n- Exportacao diaria/mensal agora considera apenas lancamentos nao apagados.\n- Planilhas antigas geradas pelo app sao removidas quando nao correspondem mais ao historico atual, evitando dados fantasmas em arquivos de dias anteriores.\n- Antes de remover arquivo antigo gerado pelo app, o backup automatico e criado quando essa opcao esta ativa.\n- Escrita de Excel/CSV passou a usar arquivo temporario e troca atomica para reduzir risco de arquivo corrompido quando ocorre falha ou arquivo bloqueado.\n- Datas invalidas vindas de importacao ruim nao quebram mais a exibicao/exportacao.\n\nValidado com typecheck, build, smoke Playwright completo e teste especifico de regressao para arquivo diario antigo."
+  },
+  {
+   "version": "0.2.29",
+   "title": "v0.2.29",
+   "publishedAt": "2026-07-02T22:09:47Z",
+   "notes": "## v0.2.29\n\n- Nova central de Privacidade em Ajustes, com modos Normal, Balcao e Reservado.\n- O menu do Total hoje agora abre direto os ajustes de privacidade quando essa opcao e escolhida.\n- Barra fixada reorganizada em linhas para evitar alinhamento quebrado, texto embaixo de campos e espaco fantasma quando abas/campos sao ocultados.\n- Modo compacto e Mini caixa com altura minima menor para notebooks e janelas pequenas.\n- Fonte da barra fixada estabilizada para nao mudar de tamanho ao trocar elementos.\n\nValidado com typecheck, build, smoke Playwright completo e checagem visual da barra em 76px, 62px e 56px de altura."
+  },
+  {
+   "version": "0.2.28",
+   "title": "Contabilizador Caixa v0.2.28",
+   "publishedAt": "2026-07-02T21:37:41Z",
+   "notes": "## O que mudou\n- Barra fixada ganhou modo visual **Mini caixa**, com menos rotulos e layout mais resistente em tela pequena.\n- Nova opcao **Arrastar pela barra inteira**, sem depender so dos tres pontinhos.\n- Menu no card **Total hoje** com privacidade, relatorio do dia e historico/cliente remoto, respeitando permissoes do servidor.\n- Cliente remoto sem permissao de totais nao abre o menu sensivel do total.\n- Perfil **tela pequena** foi migrado para tema DataCaixa claro/compacto, evitando a tela preta inesperada.\n- Conexao remota aceita IP sem `http://`, `IP:porta` e formato curto do ultimo numero da rede.\n- Novas instalacoes usam pasta interna segura para planilhas; tambem ha botao **Usar pasta segura** para reduzir alertas do Windows Defender em pastas protegidas.\n\n## Validacao\n- `npm run typecheck`\n- `npm run build`\n- `python scripts/smoke_playwright.py`\n- Checagem focada da barra Mini em 76px de altura, sem sobreposicao de controles.\n- `npm run dist`"
+  },
+  {
+   "version": "0.2.27",
+   "title": "Contabilizador Caixa v0.2.27",
+   "publishedAt": "2026-07-01T19:24:55Z",
+   "notes": "Allow shorter floating quick bar"
+  },
+  {
+   "version": "0.2.26",
+   "title": "Contabilizador Caixa v0.2.26",
+   "publishedAt": "2026-07-01T17:51:24Z",
+   "notes": "## O que mudou\n- Nova regra de **Acesso local completo do cliente**: o servidor pode liberar Aparencia, Vendas, Perfis, Barra fixada e Barra rapida no PC cliente.\n- Mesmo com acesso local completo, continuam travados no cliente: Planilha/backup, Servidor e Avancado.\n- O cliente pode usar seus padroes locais dentro dos limites do servidor, sem quebrar campos/modos aceitos pelo Excel do caixa principal.\n- Quando este app esta com servidor aberto, a aba **Conectar** fica desativada ate desligar o servidor.\n\n## Validacao\n- `npm run typecheck`\n- `npm run build`\n- `python scripts/smoke_playwright.py`\n- `npm run dist`"
+  },
+  {
+   "version": "0.2.25",
+   "title": "Contabilizador Caixa v0.2.25",
+   "publishedAt": "2026-07-01T17:36:42Z",
+   "notes": "## O que mudou\n- Cliente remoto agora sai sozinho do modo cliente quando o servidor e desligado ou a conexao cai.\n- Nova permissao do servidor: **Personalizar barra e visual do cliente**.\n- Quando liberado, o cliente pode ajustar barra fixada/barra rapida localmente, mas o servidor continua controlando planilha, campos aceitos, modos e permissoes sensiveis.\n- Smoke test atualizado para cobrir personalizacao liberada e queda do servidor.\n\n## Validacao\n- `npm run typecheck`\n- `npm run build`\n- `python scripts/smoke_playwright.py`\n- `npm run dist`"
+  },
+  {
+   "version": "0.2.24",
+   "title": "Contabilizador Caixa v0.2.24",
+   "publishedAt": "2026-07-01T17:17:41Z",
+   "notes": "Rodada de otimizacao para PCs mais fracos:\n\n- Cliente remoto agora usa modo leve e baixa apenas os lancamentos recentes, junto com metadados de contagem e totais permitidos.\n- Endpoint remoto aceita limit e evita payload gigante em rede local.\n- Mini-cliente web tambem carrega payload limitado.\n- Historico local renderiza em blocos com Mostrar mais, em vez de montar tabela enorme de uma vez.\n- Busca de historico e relatorios usa atualizacao diferida para digitar com menos travamento.\n- Relatorios memoizam filtros e calculos pesados.\n- Smoke test cobre payload remoto limitado."
+  },
+  {
+   "version": "0.2.23",
+   "title": "Contabilizador Caixa v0.2.23",
+   "publishedAt": "2026-07-01T17:03:42Z",
+   "notes": "Polimento do modo cliente/servidor:\n\n- Permissoes e campos controlados pelo servidor agora atualizam em tempo real nos clientes conectados.\n- A barra fixada do cliente reage sem reiniciar quando o servidor remove Mesa, Onibus, descricao, pagamento ou outros campos.\n- Cliente remoto sem permissao de totais nao recalcula valores no topo, painel ou relatorios, mesmo mudando periodo.\n- Configuracoes controladas pelo servidor agora aparecem com visual cinza/travado no cliente.\n- Aba Rede/servidor reflete mudancas de permissao nos dispositivos conectados.\n- Smoke test ampliado para permissao em tempo real e politica da barra fixada."
+  },
+  {
+   "version": "0.2.22",
+   "title": "Contabilizador Caixa v0.2.22",
+   "publishedAt": "2026-07-01T05:37:37Z",
+   "notes": "Ajuste focado no modo cliente/servidor:\n\n- O cliente remoto agora mantem o modo operacional local por maquina.\n- Um PC pode registrar Onibus enquanto outro fica em Mesa, Venda ou Dinheiro/Troco, respeitando os modos permitidos pelo servidor.\n- A barra fixada do cliente usa a mesma sessao remota, mas nao e forcada a seguir o modo atual de outro computador.\n- O mini-cliente web preserva tipo, pagamento e pessoas ao atualizar quando esses campos estiverem disponiveis.\n- Smoke test atualizado cobrindo envio remoto independente em modo Onibus."
+  },
+  {
+   "version": "0.2.21",
+   "title": "Contabilizador Caixa 0.2.21",
+   "publishedAt": "2026-07-01T05:20:54Z",
+   "notes": "## v0.2.21\n\n- Em modo cliente remoto, configuracoes controladas pelo servidor ficam somente leitura.\n- O cliente ainda consegue ver as telas bloqueadas, mas clique/tentativa de alterar mostra aviso dizendo que so o servidor pode editar.\n- Ao desconectar do servidor, o cliente volta a editar normalmente suas configuracoes locais.\n- Aparencia local, privacidade local, atalhos e atualizacoes continuam livres no computador cliente.\n\nValidado com typecheck, build, smoke Playwright e empacotamento Windows."
+  },
+  {
+   "version": "0.2.20",
+   "title": "Contabilizador Caixa 0.2.20",
+   "publishedAt": "2026-07-01T01:23:28Z",
+   "notes": "## v0.2.20\n\n- Cliente remoto agora segue a politica do computador principal: campos, modos, mesa/onibus, pagamento e descricao obedecem o servidor antes de salvar no Excel.\n- Barra fixada do cliente usa a sessao remota e envia direto para o caixa principal.\n- Removido o aviso visual sobreposto na barra fixada.\n- Tamanho de fonte global estabilizado; a opcao de tamanho de campo nao muda mais a escala do app inteiro.\n- Mini caixa web tambem esconde campos bloqueados pelo servidor.\n\nValidado com typecheck, build, smoke Playwright e empacotamento Windows."
+  },
+  {
+   "version": "0.2.19",
+   "title": "Contabilizador Caixa v0.2.19",
+   "publishedAt": "2026-07-01T00:39:19Z",
+   "notes": "## Contabilizador Caixa v0.2.19\n\n- Atualizacao pelo botao agora fecha o app, instala e tenta abrir o Contabilizador de novo automaticamente.\n- O fluxo continua sem janela preta de terminal: usa um helper invisivel do Windows para esperar o app sair, rodar o instalador silencioso e relancar o exe atualizado.\n- O relancamento tenta primeiro o executavel atual e, se necessario, o caminho padrao de instalacao em AppData Local Programs.\n- Smoke test atualizado para garantir que o updater empacotado continua sem cmd.exe e com helper de relancamento.\n\nValidado com typecheck, build, smoke Playwright completo e Electron Builder."
+  },
+  {
+   "version": "0.2.18",
+   "title": "Contabilizador Caixa v0.2.18",
+   "publishedAt": "2026-07-01T00:23:24Z",
+   "notes": "## Contabilizador Caixa v0.2.18\n\n- Corrige perfis: criar novo perfil agora usa campo proprio e aplicar perfil muda tema, densidade, padroes e barra fixada de verdade.\n- Perfis nao salvam nem aplicam pasta de planilhas, formato de arquivo ou servidor, evitando trocar caminho/dados sem querer.\n- Perfis padrao antigos sao migrados com os novos campos, entao Perfil fixado passa a ajustar a barra mesmo em instalacoes existentes.\n- Ajustes agora pedem confirmacao antes de salvar mudancas grandes como pasta, organizacao de planilha, servidor, permissoes remotas ou atalhos.\n- Barra fixada ganhou minimo mais pratico, campos mais flexiveis e layout melhor quando a janela fica menor; pessoas perde os botoes +/- em largura apertada.\n- Melhor contraste do valor na barra fixada e do card Total hoje no tema DataCaixa.\n- Privacidade local para ocultar total do topo/painel e abrir relatorios com totais escondidos.\n- Servidor agora separa permissao de ver valores de vendas e permissao de ver totais gerais.\n- Remove presets globais do topo dos Ajustes; presets de Caixa/Mesa/Onibus/Dinheiro/Minimalista ficam na categoria Barra fixada.\n\nValidado com typecheck, build, smoke Playwright completo e empacotamento Electron Builder."
+  },
+  {
+   "version": "0.2.17",
+   "title": "Contabilizador Caixa v0.2.17",
+   "publishedAt": "2026-06-30T20:18:19Z",
+   "notes": "## Contabilizador Caixa v0.2.17\n\n- Corrige o botao Baixar e instalar para nao abrir janela de terminal preta.\n- O updater agora baixa o instalador e inicia o .exe diretamente, no mesmo estilo do MicStudio, sem criar .cmd.\n- Ao iniciar a instalacao, o app fecha a janela principal e a barra fixada antes de sair.\n- Smoke test agora falha se o updater voltar a chamar cmd.exe ou instalar-atualizacao.cmd.\n\nObservacao importante: se voce ainda esta na v0.2.16, a atualizacao para esta versao pelo botao ainda pode mostrar o terminal uma ultima vez, porque quem executa essa primeira troca e o updater antigo. Depois de instalada a v0.2.17, as proximas atualizacoes usam o fluxo novo."
+  },
+  {
+   "version": "0.2.16",
+   "title": "Contabilizador Caixa v0.2.16",
+   "publishedAt": "2026-06-30T20:07:32Z",
+   "notes": "## Contabilizador Caixa v0.2.16\n\n- Barra fixada agora calcula a largura conforme os elementos ativos, reduzindo o espaco vazio no modo minimalista.\n- A janela fixada usa escala propria de fonte, entao presets e campos ocultos nao mudam o tamanho da fonte do app inteiro.\n- Presets da barra fixada agora alteram apenas a barra, sem trocar densidade, layout ou tamanho global dos campos.\n- Divisao de conta ganhou uma opcao desligada por padrao para mostrar quanto o arredondamento cobra a mais ou a menos.\n- Smoke test atualizado cobrindo presets da barra, opacidade, importacao e aviso de cobranca extra.\n\nObservacao: os executaveis ainda nao sao assinados digitalmente, entao o Windows SmartScreen pode mostrar o aviso de app nao reconhecido."
+  },
+  {
+   "version": "0.2.15",
+   "title": "Contabilizador Caixa v0.2.15",
+   "publishedAt": "2026-06-30T19:18:21Z",
+   "notes": "## Contabilizador Caixa v0.2.15\n\n- Atualizacoes agora podem ser baixadas e instaladas pelo proprio app, sem abrir a pagina do GitHub.\n- Barra fixada recebeu limite minimo de tamanho para nao sumir quando redimensionada demais.\n- Layout da barra fixada ficou flexivel, reduzindo espacos vazios quando elementos sao ocultados.\n- A barra agora escolhe a aba inicial pelo modo real, corrigindo Conta abrir sem Pessoas ate alternar para Dinheiro.\n- Metodo de pagamento virou elemento opcional da barra fixada.\n- Fontes principais deixaram de variar com a largura da janela.\n- Ajustes agora permitem importar uma pasta inteira de planilhas Excel/CSV/TSV, com deduplicacao.\n- Smoke test cobre API de atualizacao, importacao de pasta e novo elemento de pagamento."
+  },
+  {
+   "version": "0.2.14",
+   "title": "Contabilizador Caixa v0.2.14",
+   "publishedAt": "2026-06-30T14:45:22Z",
+   "notes": "## Contabilizador Caixa v0.2.14\n\n- Atalhos em Ajustes agora sao botoes clicaveis: clique e pressione a nova combinacao.\n- Atalhos podem ser desativados e o app passa a respeitar as configuracoes salvas.\n- Barra fixada agora separa os elementos Mesa e Onibus nas configuracoes.\n- Slider de opacidade ganhou preenchimento visual correto ate 100%.\n- Cards de Atualizacoes/Avancado receberam espacamento melhor para nao colar titulo e descricao.\n- Smoke test atualizado para cobrir captura/desativacao de atalhos, opacidade e campos separados."
+  },
+  {
+   "version": "0.2.13",
+   "title": "Contabilizador Caixa v0.2.13",
+   "publishedAt": "2026-06-30T14:24:10Z",
+   "notes": "Versao focada em fechar a conexao entre computadores dentro do proprio aplicativo.\n\nPrincipais mudancas:\n- Aba Rede > Conectar agora permite conectar este app a um caixa principal por IP/porta/senha.\n- O app cliente mostra estado conectado, permissoes, resumo remoto, formulario de registro e historico vindo do servidor.\n- Lancamentos feitos no app cliente entram no caixa principal e carregam a origem do dispositivo.\n- Cliente remoto respeita permissoes de visualizar, registrar, editar, apagar e ver totais.\n- Mini-caixa web continua disponivel como alternativa no navegador.\n\nValidado com:\n- npm run build\n- scripts/smoke_playwright.py\n- npm run dist"
+  },
+  {
+   "version": "0.2.12",
+   "title": "Contabilizador Caixa v0.2.12",
+   "publishedAt": "2026-06-30T14:12:19Z",
+   "notes": "Versao de polimento operacional para uso diario.\n\nPrincipais mudancas:\n- Tema DataCaixa PDV agora e o padrao, com variante DataCaixa escura.\n- Relatorios abrem no mes atual, mostram dia da semana e total por origem/caixa.\n- Mini-caixa remoto do servidor local foi redesenhado, com nome do dispositivo, mesa/onibus, permissoes visiveis e login por link com senha.\n- Excel XLSX ficou mais profissional: cabecalho, filtros, primeira linha congelada, larguras ajustadas, estilos e linha TOTAL com formula.\n- Ajustes separados para mostrar/ocultar numero de mesa e numero de onibus.\n- Botao para gerar/abrir o arquivo atual em Planilha e backup.\n- Identificacao discreta Feito por Otavio Biazzi em Avancado.\n\nValidado com:\n- npm run build\n- scripts/smoke_playwright.py\n- npm run dist"
+  },
+  {
+   "version": "0.2.11",
+   "title": "Contabilizador Caixa 0.2.11",
+   "publishedAt": "2026-06-30T03:13:17Z",
+   "notes": "Fase 0.2.11 do Contabilizador Caixa.\n\nNovidades:\n- Aba Relatorios ganhou fechamento operacional com total, dia mais forte, media diaria e mix rapido.\n- Movimento por dia no recorte filtrado.\n- Ranking de maiores lancamentos.\n- Alertas do recorte para exportacao, cancelamentos, lixeira e sobras/ajustes.\n- Layout responsivo e mais profissional para leitura diaria de caixa.\n- Smoke test cobrindo os novos blocos de relatorio.\n\nValidado com:\n- npm run typecheck\n- npm run build\n- scripts/smoke_playwright.py\n- npm run dist"
+  },
+  {
+   "version": "0.2.10",
+   "title": "Contabilizador Caixa 0.2.10",
+   "publishedAt": "2026-06-30T02:57:35Z",
+   "notes": "Fase 0.2.10 do Contabilizador Caixa.\n\nNovidades:\n- Ajustes > Avancado agora tem painel de diagnostico com dados internos, status da exportacao, backups recentes e ultimos eventos.\n- Backup local do caixa em JSON, incluindo historico e configuracoes.\n- Restauracao segura de backup: antes de substituir os dados, o app cria um backup do estado atual.\n- Botoes para abrir pasta de dados internos e pasta das planilhas.\n- Logs simples para eventos de exportacao, importacao, backup e restauracao.\n- Smoke test cobrindo API de diagnostico, backup/restauracao e tela Avancado.\n\nValidado com:\n- npm run typecheck\n- npm run build\n- scripts/smoke_playwright.py\n- npm run dist"
+  },
+  {
+   "version": "0.2.9",
+   "title": "Contabilizador Caixa 0.2.9",
+   "publishedAt": "2026-06-30T02:38:47Z",
+   "notes": "Fase 0.2.9 do Contabilizador Caixa.\n\nNovidades:\n- Importacao de Excel/CSV/TSV agora tem previa antes de gravar no caixa.\n- A previa mostra linhas novas, duplicadas, ignoradas, avisos e amostra dos lancamentos.\n- Confirmacao de importacao separada, reduzindo risco de trazer planilha errada sem perceber.\n- Dedupe usado tambem na previa, para ver repetidos antes de aplicar.\n- Ajuste interno para simular importacao sem escrever no JSON local.\n\nValidado com:\n- npm run typecheck\n- npm run build\n- scripts/smoke_playwright.py\n- npm run dist"
+  },
+  {
+   "version": "0.2.8",
+   "title": "Contabilizador Caixa 0.2.8",
+   "publishedAt": "2026-06-30T02:22:02Z",
+   "notes": "Fase 0.2.8 do Contabilizador Caixa.\n\nNovidades:\n- Presets editaveis da barra fixada: Caixa completo, Mesa rapida, Onibus enxuto, Dinheiro e troco e Minimalista.\n- Barra fixada com visual sem borda por padrao e botao Enviar com contraste melhor.\n- Ajustes mais confortaveis em telas grandes, com cards de preset dentro de Barra fixada.\n- Correcao para nao perder rascunho de configuracao quando importacao/refresh recarrega o snapshot.\n- Smoke test cobrindo preset Onibus enxuto, barra sem borda, importacao, planilha, servidor e relatorios.\n\nValidado com:\n- npm run build\n- scripts/smoke_playwright.py\n- npm run dist"
+  },
+  {
+   "version": "0.2.7",
+   "title": "Contabilizador Caixa v0.2.7",
+   "publishedAt": "2026-06-30T02:03:46Z",
+   "notes": "## Mudancas\n- Adicionada importacao de planilhas Excel/CSV/TSV compativeis em Ajustes > Planilha e backup.\n- Importacao deduplica por ID ou assinatura do lancamento, evitando duplicar linhas ao reimportar o mesmo arquivo.\n- Importador ignora linhas TOTAL e reconhece colunas comuns como Data, Hora, Tipo, Valor pago, Descricao, Mesa, Onibus, Forma de pagamento, Pago com, Troco e Status.\n- Smoke test agora cobre importacao CSV e reimportacao XLSX gerada pelo proprio app.\n- Cabecalho principal ficou contextual por aba, separando operacao de caixa, historico, relatorios, rede e ajustes.\n- README e roadmap atualizados com a fase de importacao.\n\n## Validacao\n- npm run build\n- python scripts\\smoke_playwright.py\n- npm run dist\n- python scripts\\smoke_playwright.py apos empacotar"
+  },
+  {
+   "version": "0.2.6",
+   "title": "Contabilizador Caixa v0.2.6",
+   "publishedAt": "2026-06-30T01:33:26Z",
+   "notes": "## Mudancas\n- Total do dia agora zera corretamente por data: lancamentos de ontem nao entram no painel de hoje nem no resumo remoto.\n- Exportacao diaria agora separa arquivos pela data real do lancamento, em vez de jogar tudo no arquivo aberto hoje.\n- Barra fixada ganhou configuracao para ocultar elementos: abas, troca Conta/Dinheiro, tipo, pessoas, mesa/onibus, descricao, pago com, resultado e enviar.\n- Botao Enviar da barra fixada ficou mais forte/ativo visualmente.\n- Borda da barra fixada foi suavizada, inclusive no tema DataCaixa.\n- Ajustes de arquivos agora mostram uma previa real do proximo nome de arquivo com a data atual.\n- Modal de edicao deixa mais claro que o tipo tambem e a categoria do lancamento.\n- Roadmap atualizado com topbar contextual e importacao de Excel/CSV compativel para a proxima fase.\n\n## Validacao\n- npm run build\n- python scripts\\smoke_playwright.py\n- npm run dist\n- python scripts\\smoke_playwright.py apos empacotar"
+  },
+  {
+   "version": "0.2.5",
+   "title": "Contabilizador Caixa v0.2.5",
+   "publishedAt": "2026-06-29T15:54:23Z",
+   "notes": "## Mudancas\n- Tema claro padrao agora usa uma base azul de PDV, combinando melhor com a referencia DataCaixa.\n- Tema escuro tambem ganhou acento azul, mantendo o alto contraste.\n- Corrigido hover do tema DataCaixa em menus e configuracoes para nao clarear demais e esconder texto.\n- Smoke test agora cobre o contraste do hover DataCaixa para evitar regressao visual.\n\n## Validacao\n- npm run build\n- python scripts\\smoke_playwright.py\n- npm run dist"
+  },
+  {
+   "version": "0.2.4",
+   "title": "Contabilizador Caixa v0.2.4",
+   "publishedAt": "2026-06-29T15:37:00Z",
+   "notes": "## Novidades\n- Nova opcao em Ajustes > Barra fixada: manter Mesa/Onibus ao trocar Conta/Dinheiro.\n- A barra fixada agora preserva o contexto ao alternar: Conta Onibus vira Dinheiro/Onibus e volta para Onibus.\n- A mesma sincronizacao tambem respeita Venda, Mesa, Extra e Personalizado quando aplicavel.\n- Smoke test atualizado para validar o fluxo Onibus -> Dinheiro/Troco.\n\n## Validacao\n- npm run build\n- smoke Playwright com Electron real\n- smoke minimo do executavel portatil\n- npm audit --omit=dev"
+  },
+  {
+   "version": "0.2.3",
+   "title": "Contabilizador Caixa v0.2.3",
+   "publishedAt": "2026-06-29T15:18:38Z",
+   "notes": "## Novidades\n- Nova categoria Perfis nos Ajustes.\n- Aplicar, atualizar, criar e remover perfis de configuracao.\n- Perfis guardam tema, densidade, layout, barra fixada, abas rapidas, atalhos e padroes de venda sem alterar vendas nem pasta de arquivos.\n- Exportar configuracoes para JSON.\n- Importar configuracoes de JSON em modo rascunho: revise e clique em Salvar para aplicar.\n- Smoke test cobre Perfis e a API de exportar/importar configuracoes.\n\n## Validacao\n- npm run build\n- smoke Playwright com Electron real\n- smoke minimo do executavel portatil\n- npm audit --omit=dev"
+  },
+  {
+   "version": "0.2.2",
+   "title": "Contabilizador Caixa v0.2.2",
+   "publishedAt": "2026-06-29T15:02:05Z",
+   "notes": "## Novidades\n- Icone CDA real no topo esquerdo do aplicativo.\n- Tela de configuracoes com cabecalho por categoria, descricao contextual e melhor distribuicao em telas grandes.\n- Ajustes de largura, grid e presets para a area de configuracoes nao ficar esticada ou estranha em monitores maiores.\n- Smoke test agora valida a marca CDA e o cabecalho da categoria Barra rapida.\n\n## Validacao\n- npm run build\n- smoke Playwright com Electron real\n- smoke minimo do executavel portatil\n- npm audit --omit=dev"
+  },
+  {
+   "version": "0.2.1",
+   "title": "Contabilizador Caixa v0.2.1",
+   "publishedAt": "2026-06-29T02:05:47Z",
+   "notes": "## Novidades\n- Barra fixada com abas rapidas configuraveis: Conta, Dinheiro, Mesa, Onibus, Minimo e Extra.\n- Ajustes da Barra rapida agora permitem ativar/desativar, renomear, reordenar, definir modo e vincular Dinheiro/Troco.\n- Cliente remoto do servidor local ganhou visual melhor e acoes de editar, cancelar, lixeira e apagar definitivo conforme permissoes.\n- API remota agora respeita permissoes para editar/apagar e mascara totais quando a permissao de totais esta desligada.\n\n## Validacao\n- npm run build\n- smoke Playwright com Electron real\n- smoke da pagina remota do servidor\n- smoke minimo do executavel portatil\n- npm audit --omit=dev"
+  },
+  {
+   "version": "0.2.0",
+   "title": "Contabilizador Caixa v0.2.0",
+   "publishedAt": "2026-06-29T01:35:06Z",
+   "notes": "## Melhorias principais\n- Redesign do shell em estilo PDV com modulos Caixa, Historico, Relatorios, Rede e Ajustes.\n- Configuracoes reorganizadas por categorias com restauracao por categoria, atalhos editaveis e area de atualizacoes.\n- Relatorios com filtros por periodo, tipo, mesa, onibus, pagamento e busca.\n- Exportacao de relatorio filtrado para arquivo proprio.\n- Aba Rede refeita com Criar servidor, Conectar e Permissoes.\n- Permissao para ocultar totais sensiveis, mascarando valores monetarios na API remota.\n- Checagem discreta da ultima release do GitHub na area de Atualizacoes.\n- Icone do app configurado em PNG/ICO com fundo transparente e atalhos do instalador.\n- Smoke test cobre shell novo, ajustes categorizados, relatorio filtrado, barra fixada e planilha.\n\n## Arquivos\n- Contabilizador Caixa 0.2.0.exe: versao portatil.\n- Contabilizador Caixa Setup 0.2.0.exe: instalador."
+  },
+  {
+   "version": "0.1.4",
+   "title": "Contabilizador Caixa v0.1.4",
+   "publishedAt": "2026-06-29T00:06:45Z",
+   "notes": "## Melhorias principais\n- Barra fixada agora resolve tema automatico corretamente e pode ter tema proprio ou seguir o app.\n- Janela fixada ficou transparente de verdade e so arrasta pela alca de tres pontos.\n- Corrigido foco dos campos com R$ para o destaque nao cobrir o prefixo.\n- Troco na barra fixada fica contido na caixa e o campo Pessoas compacta em telas estreitas.\n- Modo Dinheiro/Troco aceita registrar so com valor e pode vincular a Mesa, Balcao/Venda, Onibus, Extra ou Personalizado.\n- Historico ganhou filtro de status, lixeira, restauracao e apagar definitivo.\n- Adicionados temas base DataCaixa PDV e Italia para o remake visual.\n- Smoke test cobre tema da barra, dinheiro fixado, lixeira/exclusao definitiva e planilha.\n\n## Arquivos\n- Contabilizador Caixa 0.1.4.exe: versao portatil.\n- Contabilizador Caixa Setup 0.1.4.exe: instalador."
+  },
+  {
+   "version": "0.1.3",
+   "title": "Contabilizador Caixa v0.1.3",
+   "publishedAt": "2026-06-28T20:31:04Z",
+   "notes": "## Melhorias principais\n- Barra fixada agora abre como uma janela separada, sem moldura, sempre no topo e sem transformar a janela principal.\n- Barra rapida ganhou troca Conta/Dinheiro, seletor de tipo e campo contextual para Mesa/Onibus.\n- Exportacao simples de Excel/CSV agora ignora lancamentos removidos e mantem linha de TOTAL.\n- Visual claro redesenhado com aparencia mais limpa, moderna e proxima de app Windows/produtividade.\n- Teste automatizado cobre barra fixada, modo dinheiro e planilha sem item removido.\n\n## Arquivos\n- Contabilizador Caixa 0.1.3.exe: versao portatil.\n- Contabilizador Caixa Setup 0.1.3.exe: instalador."
+  },
+  {
+   "version": "0.1.2",
+   "title": "Contabilizador Caixa v0.1.2",
+   "publishedAt": "2026-06-28T19:52:53Z",
+   "notes": "Melhorias desta versao:\n\n- Nova barra fixada estilo caixa rapido, sem titulo ocupando espaco.\n- Alternancia direta Conta/Dinheiro dentro da barra.\n- Modo Dinheiro na barra com campo Pago com e troco calculado na hora.\n- Divisao simples pela quantidade de pessoas na barra; acima de 1 pessoa o registro vira Divisao de conta.\n- Fixacao reforcada: always-on-top em nivel screen-saver, todos os workspaces quando suportado, moveTop e skip taskbar.\n- Planilha simples ativada por padrao: Data, Hora, Valor pago, Descricao, Tipo, Pessoas, Pago com e Troco.\n- Linha TOTAL no Excel/CSV para somar os valores.\n- Smoke test agora valida a barra fixada e a troca para Dinheiro.\n\nArquivos:\n- Contabilizador Caixa Setup 0.1.2.exe: instalador Windows.\n- Contabilizador Caixa 0.1.2.exe: versao portatil.\n\nObservacao: apps em fullscreen exclusivo podem impedir overlays por limitacao do Windows/GPU. Em fullscreen normal ou janela sem borda, a fixacao foi reforcada para ficar por cima."
+  },
+  {
+   "version": "0.1.1",
+   "title": "Contabilizador Caixa v0.1.1",
+   "publishedAt": "2026-06-28T19:28:55Z",
+   "notes": "Correcoes desta versao:\n\n- Corrige a tela vazia no aplicativo empacotado/portatil.\n- Usa protocolo interno app:// para carregar a interface no Electron.\n- Compila o preload como CommonJS para expor window.caixa corretamente.\n- Remove o menu padrao File/Edit/View da janela.\n- Adiciona smoke test que abre o Electron real e registra um lancamento.\n\nArquivos:\n- Contabilizador Caixa Setup 0.1.1.exe: instalador Windows.\n- Contabilizador Caixa 0.1.1.exe: versao portatil."
+  }
+ ]
+}
