@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "models": [
+    {
+      "id": "loja",
+      "format": 1,
+      "name": "Cose Dell'Abadia",
+      "version": 1,
+      "date": "2026-12-27",
+      "changes": ["Primeira versão: comanda amarela (café e cozinha) e azul (sucos)."],
+      "sectors": [
+        {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe"},
+        {"id": "sucos", "name": "Sucos", "color": "blue", "words": "suco bebida bar"}
+      ],
+      "phrases": {"sem gas": "semgas", "pao de queijo": "paodequeijo"},
+      "same": {"gaz": "gas", "cappucino": "cappuccino", "capuccino": "cappuccino", "capucino": "cappuccino", "cuscus": "cuscuz", "couscous": "cuscuz"},
+      "lines": [
+        {
+          "id": "cafe-puro",
+          "title": "Café Puro",
+          "sector": "cozinha",
+          "notes": ["Sem açúcar", "Adoçante", "Para viagem"],
+          "kinds": [{"name": "", "need": "cafe", "may": "puro coado simples"}]
+        },
+        {
+          "id": "cafe-c-leite",
+          "title": "Café c/ Leite",
+          "sector": "cozinha",
+          "notes": ["Sem açúcar", "Adoçante", "Para viagem"],
+          "kinds": [{"name": "", "need": "cafe leite"}]
+        },
+        {
+          "id": "leite-c-chocolate",
+          "title": "Leite c/ Chocolate",
+          "sector": "cozinha",
+          "notes": ["Sem açúcar", "Adoçante", "Para viagem"],
+          "kinds": [{"name": "", "need": "leite chocolate", "may": "quente"}]
+        },
+        {"id": "bolo-pedaco", "title": "Bolo (Pedaço)", "sector": "cozinha", "notes": ["Para viagem"], "kinds": [{"name": "", "need": "bolo pedaco|fatia"}]},
+        {
+          "id": "cappuccino",
+          "title": "Cappuccino",
+          "sector": "cozinha",
+          "notes": ["Sem açúcar", "Adoçante", "Para viagem"],
+          "kinds": [{"name": "", "need": "cappuccino"}]
+        },
+        {
+          "id": "tortinha-de-mandioca",
+          "title": "Tortinha de Mandioca",
+          "sector": "cozinha",
+          "notes": ["Para viagem"],
+          "kinds": [
+            {"name": "Palmito", "need": "tortinha|torta palmito", "may": "salgada mandioca", "optional": true},
+            {"name": "Frango", "need": "tortinha|torta frango", "may": "salgada mandioca", "optional": true},
+            {"name": "Tortinha salgada", "need": "tortinha", "may": "salgada mandioca", "options": ["Palmito", "Frango"]}
+          ]
+        },
+        {
+          "id": "coxinha-de-mandioca",
+          "title": "Coxinha de Mandioca",
+          "sector": "cozinha",
+          "notes": ["Para viagem"],
+          "kinds": [
+            {"name": "Com Catupiry", "need": "coxinha catupiry", "may": "frango mandioca", "optional": true},
+            {"name": "Sem Catupiry", "need": "coxinha sem catupiry", "may": "frango mandioca", "optional": true},
+            {"name": "Coxinha", "need": "coxinha", "may": "frango mandioca", "options": ["Com Catupiry", "Sem Catupiry"]}
+          ]
+        },
+        {"id": "pao-de-queijo", "title": "Pão de Queijo", "sector": "cozinha", "notes": ["Para viagem"], "kinds": [{"name": "", "need": "paodequeijo"}]},
+        {
+          "id": "misto",
+          "title": "Misto",
+          "sector": "cozinha",
+          "breakBefore": true,
+          "addons": "mel cebola tomate ovo queijo bacon",
+          "notes": ["Sem manteiga", "Para viagem"],
+          "kinds": [{"name": "", "need": "misto", "may": "quente pao"}]
+        },
+        {
+          "id": "lanchao-de-mortadela",
+          "title": "Lanchão de Mortadela",
+          "sector": "cozinha",
+          "addons": "mel cebola tomate ovo queijo bacon",
+          "notes": ["Sem manteiga", "Para viagem"],
+          "kinds": [{"name": "Só mortadela", "need": "lanchao|lanche|pao mortadela"}, {"name": "Com queijo", "need": "lanchao|lanche|pao mortadela queijo"}]
+        },
+        {
+          "id": "pao-na-chapa",
+          "title": "Pão na chapa",
+          "sector": "cozinha",
+          "addons": "mel cebola tomate ovo queijo bacon",
+          "notes": ["Sem manteiga", "Para viagem"],
+          "kinds": [{"name": "", "need": "pao", "may": "chapa manteiga frances"}]
+        },
+        {
+          "id": "pao-na-chapa-c-queijo",
+          "title": "Pão na chapa c/ Queijo",
+          "sector": "cozinha",
+          "addons": "mel cebola tomate ovo queijo bacon",
+          "notes": ["Sem manteiga", "Para viagem"],
+          "kinds": [{"name": "", "need": "pao queijo", "may": "chapa manteiga frances"}]
+        },
+        {
+          "id": "pao-c-ovo-e-queijo",
+          "title": "Pão c/ Ovo e Queijo",
+          "sector": "cozinha",
+          "addons": "mel cebola tomate ovo queijo bacon",
+          "notes": ["Sem manteiga", "Para viagem"],
+          "kinds": [{"name": "", "need": "pao ovo queijo", "may": "chapa manteiga frances"}]
+        },
+        {
+          "id": "pao-c-ovo",
+          "title": "Pão c/ Ovo",
+          "sector": "cozinha",
+          "addons": "mel cebola tomate ovo queijo bacon",
+          "notes": ["Sem manteiga", "Para viagem"],
+          "kinds": [{"name": "", "need": "pao ovo", "may": "chapa manteiga frances"}]
+        },
+        {
+          "id": "ovo-mexido",
+          "title": "Ovo Mexido",
+          "sector": "cozinha",
+          "addons": "mel cebola tomate ovo queijo bacon",
+          "notes": ["Sem manteiga", "Para viagem"],
+          "kinds": [{"name": "", "need": "ovo mexido"}]
+        },
+        {
+          "id": "cuscuz",
+          "title": "Cuscuz",
+          "sector": "cozinha",
+          "addons": "mel cebola tomate ovo queijo bacon",
+          "notes": ["Sem manteiga", "Para viagem"],
+          "kinds": [
+            {"name": "Paulista", "need": "cuscuz paulista"},
+            {"name": "Nordestino", "need": "cuscuz nordestino"},
+            {"name": "", "need": "cuscuz", "rest": true, "optional": true}
+          ]
+        },
+        {
+          "id": "suco",
+          "title": "Suco",
+          "sector": "sucos",
+          "baseSize": "390ml",
+          "notes": ["Sem gelo", "Pouco gelo", "Sem açúcar", "Com açúcar", "Adoçante", "Para viagem"],
+          "kinds": [
+            {"name": "Laranja", "need": "laranja", "may": "suco natural", "juice": true},
+            {"name": "Uva", "need": "uva", "may": "suco integral natural", "juice": true},
+            {"name": "Açaí", "need": "acai", "may": "suco"},
+            {"name": "Laranja com Açaí", "need": "laranja acai", "may": "suco"},
+            {
+              "name": "Frutas",
+              "need": "suco fruta|polpa",
+              "may": "natural",
+              "options": ["Morango", "Frutas vermelhas", "Abacaxi com hortelã", "Limão", "Maracujá", "Goiaba", "Acerola"]
+            },
+            {"name": "Laranja, Beterraba e Gengibre", "need": "laranja beterraba gengibre", "may": "suco"},
+            {"name": "", "need": "suco", "may": "natural", "rest": true, "optional": true}
+          ]
+        },
+        {
+          "id": "vitamina",
+          "title": "Vitamina",
+          "sector": "sucos",
+          "baseSize": "390ml",
+          "notes": ["Sem gelo", "Pouco gelo", "Sem açúcar", "Com açúcar", "Adoçante", "Para viagem"],
+          "kinds": [
+            {
+              "name": "Frutas",
+              "need": "vitamina",
+              "may": "fruta",
+              "options": ["Morango", "Frutas vermelhas", "Abacaxi com hortelã", "Limão", "Maracujá", "Goiaba", "Acerola"]
+            },
+            {"name": "Turbina", "need": "turbina|turbinada", "may": "vitamina"},
+            {"name": "", "need": "vitamina", "rest": true, "optional": true}
+          ]
+        },
+        {
+          "id": "agua-de-coco",
+          "title": "Água de Coco",
+          "sector": "sucos",
+          "baseSize": "390ml",
+          "notes": ["Sem gelo", "Pouco gelo", "Sem açúcar", "Com açúcar", "Adoçante", "Para viagem"],
+          "kinds": [
+            {"name": "Pura", "need": "agua coco"},
+            {"name": "Com Laranja", "need": "coco laranja", "may": "agua suco"},
+            {"name": "Com Açaí", "need": "coco acai", "may": "agua suco"}
+          ]
+        },
+        {
+          "id": "caldo-de-cana",
+          "title": "Caldo de Cana",
+          "sector": "sucos",
+          "baseSize": "390ml",
+          "notes": ["Com limão", "Com gengibre", "Sem gelo", "Para viagem"],
+          "kinds": [{"name": "", "need": "caldo cana"}]
+        },
+        {
+          "id": "vinho",
+          "title": "Vinho",
+          "sector": "sucos",
+          "baseSize": "390ml",
+          "notes": ["Para viagem"],
+          "kinds": [{"name": "", "need": "vinho", "may": "casa"}]
+        },
+        {
+          "id": "acai-na-tigela",
+          "title": "Açaí na tigela",
+          "sector": "sucos",
+          "baseSize": "390ml",
+          "addons": "mel granola leite condensado",
+          "notes": ["Para viagem"],
+          "kinds": [{"name": "", "need": "acai morango|banana", "may": "morango banana tigela"}]
+        },
+        {
+          "id": "sagu-c-vinho",
+          "title": "Sagu c/ Vinho",
+          "sector": "sucos",
+          "baseSize": "390ml",
+          "notes": ["Para viagem"],
+          "kinds": [{"name": "", "need": "sagu", "may": "vinho uva"}]
+        },
+        {
+          "id": "agua",
+          "title": "Água",
+          "sector": "sucos",
+          "baseSize": "390ml",
+          "notes": ["Com gelo e limão", "Para viagem"],
+          "kinds": [
+            {"name": "Sem gás", "need": "agua", "may": "semgas mineral"},
+            {"name": "Com gás", "need": "agua gas", "may": "mineral"},
+            {"name": "Tônica", "need": "tonica", "may": "agua"}
+          ]
+        },
+        {
+          "id": "coca-cola",
+          "title": "Coca-Cola",
+          "sector": "sucos",
+          "baseSize": "390ml",
+          "notes": ["Com gelo e limão", "Para viagem"],
+          "kinds": [{"name": "", "need": "coca", "may": "cola"}, {"name": "Zero", "need": "coca zero", "may": "cola", "optional": true}]
+        },
+        {
+          "id": "gatorade",
+          "title": "Gatorade",
+          "sector": "sucos",
+          "baseSize": "390ml",
+          "notes": ["Para viagem"],
+          "kinds": [{"name": "", "need": "gatorade"}]
+        }
+      ]
+    }
+  ]
+}
