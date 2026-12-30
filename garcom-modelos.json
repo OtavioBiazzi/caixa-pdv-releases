@@ -5,9 +5,10 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 5,
+      "version": 6,
       "date": "2026-12-30",
       "changes": [
+        "Suco novo (laranja, beterraba e gengibre) aparece com esse nome e com 390ml, 750ml e 1,5L, mesmo para quem vinculou só um tamanho na mão.",
         "Ordem das opções: os parecidos ficam juntos. Em Suco vêm laranja, açaí, coco, uva e depois as frutas.",
         "Vitamina: Turbina vem primeiro e as frutas depois. Cuscuz, Caldo de Cana e Açaí na tigela também foram arrumados."
       ],
@@ -19,6 +20,10 @@
         "sem gas": "semgas",
         "pao de queijo": "paodequeijo",
         "suco de uva": "uvasuco",
+        "suco novo 390": "novosuco 390",
+        "suco novo 750": "novosuco 750",
+        "suco novo 1": "novosuco 1",
+        "suco novo": "novosuco 390ml",
         "suco uva": "uvasuco",
         "suco polpa": "polpa",
         "turbina copo 375": "turbina 390 ml",
@@ -137,6 +142,7 @@
           "kinds": [
             {"name": "Só mortadela", "need": "mortadela", "may": "lanchao lanche pao"},
             {"name": "Com queijo", "need": "mortadela queijo", "may": "lanchao lanche pao"},
+            {"name": "Com  queijo", "need": "mortadela queijo", "may": "lanchao lanche pao", "optional": true},
             {"name": "Completo", "need": "mortadela completo", "may": "lanchao lanche pao queijo", "optional": true}
           ]
         },
@@ -223,9 +229,16 @@
             {"name": "Laranja", "need": "laranja", "may": "suco natural", "juice": true},
             {
               "name": "Laranja, Beterraba e Gengibre",
-              "need": "suco novo",
+              "need": "novosuco",
               "may": "laranja beterraba gengibre",
-              "options": ["Laranja com beterraba e gengibre"]
+              "options": ["Suco novo"]
+            },
+            {
+              "name": "Laranja,  Beterraba e Gengibre",
+              "need": "novosuco",
+              "may": "laranja beterraba gengibre",
+              "optional": true,
+              "options": ["Suco novo"]
             },
             {"name": "Açaí", "need": "acai", "may": "suco"},
             {
@@ -258,6 +271,7 @@
           "notes": ["Sem gelo", "Pouco gelo", "Sem açúcar", "Com açúcar", "Para viagem"],
           "kinds": [
             {"name": "Turbina", "need": "turbina|turbinada", "may": "vitamina 50"},
+            {"name": "Turbina jarra", "need": "turbina|turbinada", "may": "vitamina 50", "optional": true},
             {
               "name": "Frutas",
               "need": "vitamina",
