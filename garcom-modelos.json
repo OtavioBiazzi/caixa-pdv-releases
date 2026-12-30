@@ -5,12 +5,11 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 4,
+      "version": 5,
       "date": "2026-12-30",
       "changes": [
-        "Pratos quentes do cardápio: todos com os adicionais soltos de ovo, queijo, bacon, tomate, cebola, cebola/tomate e mel.",
-        "Suco: entrou Açaí com coco, no fim da lista. Açaí com morango, banana e outra fruta viraram “Açaí com... (escrever)”.",
-        "Água de Coco: fica só a pura. Coco com açaí ou com outra coisa agora está em Suco."
+        "Ordem das opções: os parecidos ficam juntos. Em Suco vêm laranja, açaí, coco, uva e depois as frutas.",
+        "Vitamina: Turbina vem primeiro e as frutas depois. Cuscuz, Caldo de Cana e Açaí na tigela também foram arrumados."
       ],
       "sectors": [
         {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe"},
@@ -208,8 +207,8 @@
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "Paulista", "need": "cuscuz paulista"},
-            {"name": "Nordestino", "need": "cuscuz nordestino"},
             {"name": "Paulista completo", "need": "cuscuz paulista completo", "optional": true},
+            {"name": "Nordestino", "need": "cuscuz nordestino"},
             {"name": "Nordestino completo", "need": "cuscuz nordestino completo", "optional": true},
             {"name": "", "need": "cuscuz", "rest": true, "optional": true}
           ]
@@ -222,7 +221,12 @@
           "notes": ["Sem gelo", "Pouco gelo", "Sem açúcar", "Com açúcar", "Para viagem"],
           "kinds": [
             {"name": "Laranja", "need": "laranja", "may": "suco natural", "juice": true},
-            {"name": "Uva", "need": "uvasuco", "may": "integral natural", "juice": true},
+            {
+              "name": "Laranja, Beterraba e Gengibre",
+              "need": "suco novo",
+              "may": "laranja beterraba gengibre",
+              "options": ["Laranja com beterraba e gengibre"]
+            },
             {"name": "Açaí", "need": "acai", "may": "suco"},
             {
               "name": "Laranja com Açaí",
@@ -231,22 +235,17 @@
               "options": ["Laranja com açaí", "Açaí com... (escrever)"]
             },
             {
-              "name": "Frutas",
-              "need": "suco fruta",
-              "may": "natural polpa",
-              "options": ["Morango", "Frutas vermelhas", "Abacaxi com hortelã", "Limão", "Maracujá", "Goiaba", "Acerola", "Outra fruta (escrever)"]
-            },
-            {
-              "name": "Laranja, Beterraba e Gengibre",
-              "need": "suco novo",
-              "may": "laranja beterraba gengibre",
-              "options": ["Laranja com beterraba e gengibre"]
-            },
-            {
               "name": "Açaí com Coco",
               "need": "coco acai",
               "may": "agua suco",
               "options": ["Açaí com coco", "Água de coco com... (escrever)"]
+            },
+            {"name": "Uva", "need": "uvasuco", "may": "integral natural", "juice": true},
+            {
+              "name": "Frutas",
+              "need": "suco fruta",
+              "may": "natural polpa",
+              "options": ["Morango", "Frutas vermelhas", "Acerola", "Goiaba", "Maracujá", "Limão", "Abacaxi com hortelã", "Outra fruta (escrever)"]
             },
             {"name": "", "need": "suco", "may": "natural", "rest": true, "optional": true}
           ]
@@ -258,13 +257,13 @@
           "baseSize": "390ml",
           "notes": ["Sem gelo", "Pouco gelo", "Sem açúcar", "Com açúcar", "Para viagem"],
           "kinds": [
+            {"name": "Turbina", "need": "turbina|turbinada", "may": "vitamina 50"},
             {
               "name": "Frutas",
               "need": "vitamina",
               "may": "fruta copo",
-              "options": ["Morango", "Frutas vermelhas", "Abacaxi com hortelã", "Limão", "Maracujá", "Goiaba", "Acerola", "Outra fruta (escrever)"]
+              "options": ["Morango", "Frutas vermelhas", "Acerola", "Goiaba", "Maracujá", "Limão", "Abacaxi com hortelã", "Outra fruta (escrever)"]
             },
-            {"name": "Turbina", "need": "turbina|turbinada", "may": "vitamina 50"},
             {"name": "", "need": "vitamina", "rest": true, "optional": true}
           ]
         },
@@ -291,7 +290,7 @@
           "title": "Caldo de Cana",
           "sector": "sucos",
           "baseSize": "390ml",
-          "notes": ["Com limão", "Com gengibre", "Sem gelo", "Para viagem", "Puro", "Pouco gelo"],
+          "notes": ["Puro", "Com limão", "Com gengibre", "Sem gelo", "Pouco gelo", "Para viagem"],
           "kinds": [{"name": "", "need": "caldo cana"}]
         },
         {
@@ -308,7 +307,7 @@
           "sector": "sucos",
           "baseSize": "390ml",
           "addons": "mel granola leite condensado",
-          "notes": ["Para viagem", "Sem morango", "Sem banana"],
+          "notes": ["Sem morango", "Sem banana", "Para viagem"],
           "kinds": [{"name": "", "need": "acai morango|banana", "may": "morango banana tigela"}]
         },
         {
