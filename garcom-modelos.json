@@ -5,15 +5,12 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 2,
+      "version": 3,
       "date": "2026-12-30",
       "changes": [
-        "Produtos ligados pelos nomes do cadastro da loja, em todos os tamanhos.",
-        "Suco Novo, açaí com outra fruta e água de coco com fruta entram no produto certo.",
-        "Bolo pergunta o sabor: limão, laranja ou sem cobertura. Outro sabor se escreve na observação.",
-        "Ovo mexido, pães, misto e mortadela com as versões prontas (queijo, bacon, completo).",
-        "Linhas novas: Mamão, Salada de Fruta, Picolé, Chá, Guaraná, Cachaça e Queijo.",
-        "Adoçante saiu das observações."
+        "As linhas de sempre voltaram para a ordem de sempre, e as novas ficam só no final de cada bloco.",
+        "Suco e Água de Coco: os tipos na ordem de antes.",
+        "Linha nova no final dos sucos: Manga."
       ],
       "sectors": [
         {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe"},
@@ -45,7 +42,8 @@
         "t": "tomate",
         "q": "queijo",
         "mel": "mel 1",
-        "granola": "2 granola"
+        "granola": "2 granola",
+        "tom": "tomate"
       },
       "lines": [
         {
@@ -72,13 +70,6 @@
           "addons": "cappuccino po"
         },
         {
-          "id": "cha",
-          "title": "Chá",
-          "sector": "cozinha",
-          "notes": ["Sem açúcar", "Para viagem"],
-          "kinds": [{"name": "", "need": "cha", "may": "quente"}]
-        },
-        {
           "id": "bolo-pedaco",
           "title": "Bolo (Pedaço)",
           "sector": "cozinha",
@@ -94,7 +85,7 @@
         },
         {
           "id": "tortinha-de-mandioca",
-          "title": "Tortinha",
+          "title": "Tortinha de Mandioca",
           "sector": "cozinha",
           "notes": ["Para viagem"],
           "kinds": [
@@ -207,13 +198,6 @@
           ]
         },
         {
-          "id": "queijo",
-          "title": "Queijo",
-          "sector": "cozinha",
-          "notes": ["Para viagem"],
-          "kinds": [{"name": "Frito", "need": "queijo frito", "optional": true}, {"name": "Porção", "need": "porcao queijo", "optional": true}]
-        },
-        {
           "id": "cuscuz",
           "title": "Cuscuz",
           "sector": "cozinha",
@@ -236,6 +220,13 @@
           "kinds": [
             {"name": "Laranja", "need": "laranja", "may": "suco natural", "juice": true},
             {"name": "Uva", "need": "uvasuco", "may": "integral natural", "juice": true},
+            {"name": "Açaí", "need": "acai", "may": "suco"},
+            {
+              "name": "Laranja com Açaí",
+              "need": "laranja acai",
+              "may": "suco",
+              "options": ["Laranja com açaí", "Açaí com morango (sem laranja)", "Açaí com banana (sem laranja)", "Açaí com outra fruta (sem laranja)"]
+            },
             {
               "name": "Frutas",
               "need": "suco fruta",
@@ -247,13 +238,6 @@
               "need": "suco novo",
               "may": "laranja beterraba gengibre",
               "options": ["Laranja com beterraba e gengibre"]
-            },
-            {"name": "Açaí", "need": "acai", "may": "suco"},
-            {
-              "name": "Laranja com Açaí",
-              "need": "laranja acai",
-              "may": "suco",
-              "options": ["Açaí com laranja", "Açaí com morango (sem laranja)", "Açaí com banana (sem laranja)", "Açaí com outra fruta (sem laranja)"]
             },
             {"name": "", "need": "suco", "may": "natural", "rest": true, "optional": true}
           ]
@@ -289,8 +273,8 @@
               "need": "coco acai",
               "may": "agua suco",
               "options": [
-                "Com açaí",
                 "Com laranja (sem açaí)",
+                "Com açaí",
                 "Com morango (sem açaí)",
                 "Com abacaxi (sem açaí)",
                 "Com limão (sem açaí)",
@@ -305,7 +289,7 @@
           "title": "Caldo de Cana",
           "sector": "sucos",
           "baseSize": "390ml",
-          "notes": ["Com limão", "Com gengibre", "Puro", "Sem gelo", "Pouco gelo", "Para viagem"],
+          "notes": ["Com limão", "Com gengibre", "Sem gelo", "Para viagem", "Puro", "Pouco gelo"],
           "kinds": [{"name": "", "need": "caldo cana"}]
         },
         {
@@ -316,14 +300,13 @@
           "notes": ["Para viagem"],
           "kinds": [{"name": "", "need": "vinho", "may": "casa", "juice": true}]
         },
-        {"id": "cachaca", "title": "Cachaça (Dose)", "sector": "sucos", "notes": [], "kinds": [{"name": "", "need": "cachaca dose"}]},
         {
           "id": "acai-na-tigela",
           "title": "Açaí na tigela",
           "sector": "sucos",
           "baseSize": "390ml",
           "addons": "mel granola leite condensado",
-          "notes": ["Sem morango", "Sem banana", "Para viagem"],
+          "notes": ["Para viagem", "Sem morango", "Sem banana"],
           "kinds": [{"name": "", "need": "acai morango|banana", "may": "morango banana tigela"}]
         },
         {
@@ -334,29 +317,6 @@
           "notes": ["Para viagem"],
           "kinds": [{"name": "", "need": "sagu", "may": "vinho uva"}]
         },
-        {
-          "id": "mamao",
-          "title": "Mamão",
-          "sector": "sucos",
-          "addons": "mel granola",
-          "notes": ["Para viagem"],
-          "kinds": [{"name": "", "need": "mamao", "may": "papaya"}]
-        },
-        {
-          "id": "tortinha-doce",
-          "title": "Tortinha Doce",
-          "sector": "sucos",
-          "notes": ["Para viagem"],
-          "kinds": [{"name": "", "need": "tortinha doce|limao|maracuja", "may": "doce limao maracuja", "optional": true, "options": ["Limão", "Maracujá"]}]
-        },
-        {
-          "id": "salada-de-fruta",
-          "title": "Salada de Fruta",
-          "sector": "sucos",
-          "notes": ["Para viagem"],
-          "kinds": [{"name": "", "need": "salada fruta"}]
-        },
-        {"id": "picole", "title": "Picolé", "sector": "sucos", "notes": [], "kinds": [{"name": "", "need": "picole"}]},
         {
           "id": "agua",
           "title": "Água",
@@ -382,20 +342,59 @@
           ]
         },
         {
-          "id": "guarana",
-          "title": "Guaraná",
-          "sector": "sucos",
-          "notes": ["Com gelo e limão", "Para viagem"],
-          "kinds": [{"name": "", "need": "guarana", "may": "antarctica", "juice": true}]
-        },
-        {
           "id": "gatorade",
           "title": "Gatorade",
           "sector": "sucos",
           "baseSize": "390ml",
           "notes": ["Para viagem"],
           "kinds": [{"name": "", "need": "gatorade"}]
-        }
+        },
+        {
+          "id": "queijo",
+          "title": "Queijo",
+          "sector": "cozinha",
+          "notes": ["Para viagem"],
+          "kinds": [{"name": "Frito", "need": "queijo frito", "optional": true}, {"name": "Porção", "need": "porcao queijo", "optional": true}]
+        },
+        {
+          "id": "cha",
+          "title": "Chá",
+          "sector": "cozinha",
+          "notes": ["Sem açúcar", "Para viagem"],
+          "kinds": [{"name": "", "need": "cha", "may": "quente"}]
+        },
+        {
+          "id": "mamao",
+          "title": "Mamão",
+          "sector": "sucos",
+          "addons": "mel granola",
+          "notes": ["Para viagem"],
+          "kinds": [{"name": "", "need": "mamao", "may": "papaya"}]
+        },
+        {"id": "picole", "title": "Picolé", "sector": "sucos", "notes": [], "kinds": [{"name": "", "need": "picole"}]},
+        {
+          "id": "salada-de-fruta",
+          "title": "Salada de Fruta",
+          "sector": "sucos",
+          "notes": ["Para viagem"],
+          "kinds": [{"name": "", "need": "salada fruta"}]
+        },
+        {
+          "id": "tortinha-doce",
+          "title": "Tortinha Doce",
+          "sector": "sucos",
+          "notes": ["Para viagem"],
+          "kinds": [{"name": "", "need": "tortinha doce|limao|maracuja", "may": "doce limao maracuja", "optional": true, "options": ["Limão", "Maracujá"]}]
+        },
+        {"id": "manga", "title": "Manga", "sector": "sucos", "notes": ["Para viagem"], "kinds": [{"name": "", "need": "manga", "juice": true}]},
+        {
+          "id": "guarana",
+          "title": "Guaraná",
+          "sector": "sucos",
+          "notes": ["Com gelo e limão", "Para viagem"],
+          "kinds": [{"name": "", "need": "guarana", "may": "antarctica", "juice": true}]
+        },
+        {"id": "cachaca", "title": "Cachaça (Dose)", "sector": "sucos", "notes": [], "kinds": [{"name": "", "need": "cachaca dose"}]}
       ]
     }
   ]
