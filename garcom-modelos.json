@@ -5,13 +5,12 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 7,
+      "version": 8,
       "date": "2026-12-30",
       "changes": [
-        "Manga e Salada de Fruta agora têm o adicional de mel e granola, como Mamão e Açaí na tigela.",
-        "Suco novo (laranja, beterraba e gengibre) aparece com esse nome e com 390ml, 750ml e 1,5L, mesmo para quem vinculou só um tamanho na mão.",
+        "Pratos quentes: a linha mostra só a base e os adicionais. Se a soma já é um produto do cadastro, como ovo mexido com queijo, entra ele, com o preço dele. Se não, cada adicional entra como outro item.",
         "Ordem das opções: os parecidos ficam juntos. Em Suco vêm laranja, açaí, coco, uva e depois as frutas.",
-        "Vitamina: Turbina vem primeiro e as frutas depois. Cuscuz, Caldo de Cana e Açaí na tigela também foram arrumados."
+        "Precisa do Caixa PDV 0.5.32. Em “Linhas da comanda” você vê e troca qual produto cada soma vira."
       ],
       "sectors": [
         {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe"},
@@ -92,7 +91,7 @@
           "id": "tortinha-de-mandioca",
           "title": "Tortinha de Mandioca",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Para viagem"],
           "kinds": [
             {"name": "Palmito", "need": "tortinha|torta palmito", "may": "salgada mandioca", "optional": true},
@@ -109,7 +108,7 @@
           "id": "coxinha-de-mandioca",
           "title": "Coxinha de Mandioca",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Para viagem"],
           "kinds": [
             {"name": "Com Catupiry", "need": "coxinha catupiry", "may": "frango mandioca", "optional": true},
@@ -121,7 +120,7 @@
           "id": "pao-de-queijo",
           "title": "Pão de Queijo",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Para viagem"],
           "kinds": [{"name": "", "need": "paodequeijo"}]
         },
@@ -130,7 +129,7 @@
           "title": "Misto",
           "sector": "cozinha",
           "breakBefore": true,
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [{"name": "", "need": "misto", "may": "quente pao"}, {"name": "Completo", "need": "misto completo", "may": "quente pao", "optional": true}]
         },
@@ -138,20 +137,20 @@
           "id": "lanchao-de-mortadela",
           "title": "Lanchão de Mortadela",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "Só mortadela", "need": "mortadela", "may": "lanchao lanche pao"},
-            {"name": "Com queijo", "need": "mortadela queijo", "may": "lanchao lanche pao"},
+            {"name": "Com queijo", "need": "mortadela queijo", "may": "lanchao lanche pao", "made": [{"kind": "Só mortadela", "with": ["queijo"]}]},
             {"name": "Com  queijo", "need": "mortadela queijo", "may": "lanchao lanche pao", "optional": true},
-            {"name": "Completo", "need": "mortadela completo", "may": "lanchao lanche pao queijo", "optional": true}
+            {"name": "Completo", "need": "mortadela completo", "may": "lanchao lanche pao queijo", "optional": true, "made": [{"kind": "Só mortadela", "with": ["queijo", "cebola tomate"]}]}
           ]
         },
         {
           "id": "pao-na-chapa",
           "title": "Pão na chapa",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [{"name": "", "need": "pao", "may": "chapa manteiga frances"}]
         },
@@ -159,50 +158,50 @@
           "id": "pao-na-chapa-c-queijo",
           "title": "Pão na chapa c/ Queijo",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
-            {"name": "", "need": "pao queijo", "may": "chapa manteiga frances"},
-            {"name": "Com bacon", "need": "pao queijo bacon", "may": "chapa manteiga frances", "optional": true}
+            {"name": "", "need": "pao queijo", "may": "chapa manteiga frances", "made": [{"line": "pao-na-chapa", "with": ["queijo"]}]},
+            {"name": "Com bacon", "need": "pao queijo bacon", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon"]}, {"line": "pao-na-chapa", "with": ["queijo", "bacon"]}]}
           ]
         },
         {
           "id": "pao-c-ovo-e-queijo",
           "title": "Pão c/ Ovo e Queijo",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
-            {"name": "", "need": "pao ovo queijo", "may": "chapa manteiga frances"},
-            {"name": "Com bacon", "need": "pao ovo queijo bacon", "may": "chapa manteiga frances", "optional": true},
-            {"name": "Completo", "need": "pao ovo queijo completo", "may": "chapa manteiga frances", "optional": true}
+            {"name": "", "need": "pao ovo queijo", "may": "chapa manteiga frances", "made": [{"line": "pao-c-ovo", "with": ["queijo"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo"]}]},
+            {"name": "Com bacon", "need": "pao ovo queijo bacon", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon"]}, {"line": "pao-c-ovo", "with": ["queijo", "bacon"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo", "bacon"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo", "bacon"]}]},
+            {"name": "Completo", "need": "pao ovo queijo completo", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon", "cebola tomate"]}, {"line": "pao-c-ovo", "with": ["queijo", "bacon", "cebola tomate"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo", "bacon", "cebola tomate"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}]}
           ]
         },
         {
           "id": "pao-c-ovo",
           "title": "Pão c/ Ovo",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
-            {"name": "", "need": "pao ovo", "may": "chapa manteiga frances"},
-            {"name": "Com bacon", "need": "pao ovo bacon", "may": "chapa manteiga frances", "optional": true}
+            {"name": "", "need": "pao ovo", "may": "chapa manteiga frances", "made": [{"line": "pao-na-chapa", "with": ["ovo"]}]},
+            {"name": "Com bacon", "need": "pao ovo bacon", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon"]}, {"line": "pao-na-chapa", "with": ["ovo", "bacon"]}]}
           ]
         },
         {
           "id": "ovo-mexido",
           "title": "Ovo Mexido",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "Simples", "need": "ovo mexido"},
-            {"name": "Com queijo", "need": "ovo mexido queijo", "optional": true},
-            {"name": "Com bacon", "need": "ovo mexido bacon", "optional": true},
-            {"name": "Com tomate e cebola", "need": "ovo tomate", "may": "mexido cebola", "optional": true},
-            {"name": "Tomate, cebola e queijo", "need": "ovo mexido tomate queijo", "may": "cebola", "optional": true},
-            {"name": "Tomate, cebola e bacon", "need": "ovo mexido tomate bacon", "may": "cebola", "optional": true},
-            {"name": "Tomate, cebola, queijo e bacon", "need": "ovo mexido tomate queijo bacon", "may": "cebola", "optional": true},
+            {"name": "Com queijo", "need": "ovo mexido queijo", "optional": true, "made": [{"kind": "Simples", "with": ["queijo"]}]},
+            {"name": "Com bacon", "need": "ovo mexido bacon", "optional": true, "made": [{"kind": "Simples", "with": ["bacon"]}]},
+            {"name": "Com tomate e cebola", "need": "ovo tomate", "may": "mexido cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate"]}]},
+            {"name": "Tomate, cebola e queijo", "need": "ovo mexido tomate queijo", "may": "cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate", "queijo"]}]},
+            {"name": "Tomate, cebola e bacon", "need": "ovo mexido tomate bacon", "may": "cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate", "bacon"]}]},
+            {"name": "Tomate, cebola, queijo e bacon", "need": "ovo mexido tomate queijo bacon", "may": "cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate", "queijo", "bacon"]}]},
             {"name": "Ovo frito", "need": "ovo frito", "optional": true}
           ]
         },
@@ -210,13 +209,13 @@
           "id": "cuscuz",
           "title": "Cuscuz",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "Paulista", "need": "cuscuz paulista"},
-            {"name": "Paulista completo", "need": "cuscuz paulista completo", "optional": true},
+            {"name": "Paulista completo", "need": "cuscuz paulista completo", "optional": true, "made": [{"kind": "Paulista", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}]},
             {"name": "Nordestino", "need": "cuscuz nordestino"},
-            {"name": "Nordestino completo", "need": "cuscuz nordestino completo", "optional": true},
+            {"name": "Nordestino completo", "need": "cuscuz nordestino completo", "optional": true, "made": [{"kind": "Nordestino", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}]},
             {"name": "", "need": "cuscuz", "rest": true, "optional": true}
           ]
         },
@@ -369,7 +368,7 @@
           "id": "queijo",
           "title": "Queijo",
           "sector": "cozinha",
-          "addons": "mel 1 cebola tomate ovo queijo bacon",
+          "addons": "ovo queijo bacon cebola tomate mel 1",
           "notes": ["Para viagem"],
           "kinds": [{"name": "Frito", "need": "queijo frito", "optional": true}, {"name": "Porção", "need": "porcao queijo", "optional": true}]
         },
