@@ -5,9 +5,10 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 6,
+      "version": 7,
       "date": "2026-12-30",
       "changes": [
+        "Manga e Salada de Fruta agora têm o adicional de mel e granola, como Mamão e Açaí na tigela.",
         "Suco novo (laranja, beterraba e gengibre) aparece com esse nome e com 390ml, 750ml e 1,5L, mesmo para quem vinculou só um tamanho na mão.",
         "Ordem das opções: os parecidos ficam juntos. Em Suco vêm laranja, açaí, coco, uva e depois as frutas.",
         "Vitamina: Turbina vem primeiro e as frutas depois. Cuscuz, Caldo de Cana e Açaí na tigela também foram arrumados."
@@ -392,6 +393,7 @@
           "id": "salada-de-fruta",
           "title": "Salada de Fruta",
           "sector": "sucos",
+          "addons": "mel granola",
           "notes": ["Para viagem"],
           "kinds": [{"name": "", "need": "salada fruta"}]
         },
@@ -402,7 +404,7 @@
           "notes": ["Para viagem"],
           "kinds": [{"name": "", "need": "tortinha doce|limao|maracuja", "may": "doce limao maracuja", "optional": true, "options": ["Limão", "Maracujá"]}]
         },
-        {"id": "manga", "title": "Manga", "sector": "sucos", "notes": ["Para viagem"], "kinds": [{"name": "", "need": "manga", "juice": true}]},
+        {"id": "manga", "title": "Manga", "sector": "sucos", "addons": "mel granola", "notes": ["Para viagem"], "kinds": [{"name": "", "need": "manga", "juice": true}]},
         {
           "id": "guarana",
           "title": "Guaraná",
