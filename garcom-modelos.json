@@ -5,12 +5,13 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 8,
+      "version": 9,
       "date": "2026-12-30",
       "changes": [
-        "Pratos quentes: a linha mostra só a base e os adicionais. Se a soma já é um produto do cadastro, como ovo mexido com queijo, entra ele, com o preço dele. Se não, cada adicional entra como outro item.",
-        "Ordem das opções: os parecidos ficam juntos. Em Suco vêm laranja, açaí, coco, uva e depois as frutas.",
-        "Precisa do Caixa PDV 0.5.32. Em “Linhas da comanda” você vê e troca qual produto cada soma vira."
+        "Suco: nova opção “Mistura de frutas (escrever)”, para laranja com morango e outras misturas. Cobra o preço do SUCO FRUTAS, em 390ml, 750ml e 1,5L.",
+        "Laranja com açaí e Açaí com coco: o copo de 390ml aparece mesmo para quem vinculou só as jarras na mão.",
+        "Suco: novo botão de observação “Com leite”, junto de gelo e açúcar, sem mudar o preço.",
+        "Adicionais dos pratos quentes na ordem do que mais sai: ovo, queijo, tomate, bacon, cebola e tomate."
       ],
       "sectors": [
         {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe"},
@@ -25,6 +26,10 @@
         "suco novo 1": "novosuco 1",
         "suco novo": "novosuco 390ml",
         "suco uva": "uvasuco",
+        "com laranja copo": "laranja 390ml",
+        "com coco 750": "coco 750",
+        "com coco 1": "coco 1",
+        "com coco": "coco 390ml",
         "suco polpa": "polpa",
         "turbina copo 375": "turbina 390 ml",
         "turbina jarra 750": "turbina 750 ml",
@@ -91,7 +96,7 @@
           "id": "tortinha-de-mandioca",
           "title": "Tortinha de Mandioca",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Para viagem"],
           "kinds": [
             {"name": "Palmito", "need": "tortinha|torta palmito", "may": "salgada mandioca", "optional": true},
@@ -108,7 +113,7 @@
           "id": "coxinha-de-mandioca",
           "title": "Coxinha de Mandioca",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Para viagem"],
           "kinds": [
             {"name": "Com Catupiry", "need": "coxinha catupiry", "may": "frango mandioca", "optional": true},
@@ -120,7 +125,7 @@
           "id": "pao-de-queijo",
           "title": "Pão de Queijo",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Para viagem"],
           "kinds": [{"name": "", "need": "paodequeijo"}]
         },
@@ -129,7 +134,7 @@
           "title": "Misto",
           "sector": "cozinha",
           "breakBefore": true,
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [{"name": "", "need": "misto", "may": "quente pao"}, {"name": "Completo", "need": "misto completo", "may": "quente pao", "optional": true}]
         },
@@ -137,7 +142,7 @@
           "id": "lanchao-de-mortadela",
           "title": "Lanchão de Mortadela",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "Só mortadela", "need": "mortadela", "may": "lanchao lanche pao"},
@@ -150,7 +155,7 @@
           "id": "pao-na-chapa",
           "title": "Pão na chapa",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [{"name": "", "need": "pao", "may": "chapa manteiga frances"}]
         },
@@ -158,7 +163,7 @@
           "id": "pao-na-chapa-c-queijo",
           "title": "Pão na chapa c/ Queijo",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "", "need": "pao queijo", "may": "chapa manteiga frances", "made": [{"line": "pao-na-chapa", "with": ["queijo"]}]},
@@ -169,7 +174,7 @@
           "id": "pao-c-ovo-e-queijo",
           "title": "Pão c/ Ovo e Queijo",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "", "need": "pao ovo queijo", "may": "chapa manteiga frances", "made": [{"line": "pao-c-ovo", "with": ["queijo"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo"]}]},
@@ -181,7 +186,7 @@
           "id": "pao-c-ovo",
           "title": "Pão c/ Ovo",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "", "need": "pao ovo", "may": "chapa manteiga frances", "made": [{"line": "pao-na-chapa", "with": ["ovo"]}]},
@@ -192,7 +197,7 @@
           "id": "ovo-mexido",
           "title": "Ovo Mexido",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "Simples", "need": "ovo mexido"},
@@ -209,7 +214,7 @@
           "id": "cuscuz",
           "title": "Cuscuz",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "Paulista", "need": "cuscuz paulista"},
@@ -224,7 +229,7 @@
           "title": "Suco",
           "sector": "sucos",
           "baseSize": "390ml",
-          "notes": ["Sem gelo", "Pouco gelo", "Sem açúcar", "Com açúcar", "Para viagem"],
+          "notes": ["Sem gelo", "Pouco gelo", "Sem açúcar", "Com açúcar", "Com leite", "Para viagem"],
           "kinds": [
             {"name": "Laranja", "need": "laranja", "may": "suco natural", "juice": true},
             {
@@ -248,9 +253,23 @@
               "options": ["Laranja com açaí", "Açaí com... (escrever)"]
             },
             {
+              "name": "Laranja com  Açaí",
+              "need": "laranja acai",
+              "may": "suco",
+              "optional": true,
+              "options": ["Laranja com açaí", "Açaí com... (escrever)"]
+            },
+            {
               "name": "Açaí com Coco",
               "need": "coco acai",
               "may": "agua suco",
+              "options": ["Açaí com coco", "Água de coco com... (escrever)"]
+            },
+            {
+              "name": "Açaí com  Coco",
+              "need": "coco acai",
+              "may": "agua suco",
+              "optional": true,
               "options": ["Açaí com coco", "Água de coco com... (escrever)"]
             },
             {"name": "Uva", "need": "uvasuco", "may": "integral natural", "juice": true},
@@ -258,7 +277,7 @@
               "name": "Frutas",
               "need": "suco fruta",
               "may": "natural polpa",
-              "options": ["Morango", "Frutas vermelhas", "Acerola", "Goiaba", "Maracujá", "Limão", "Abacaxi com hortelã", "Outra fruta (escrever)"]
+              "options": ["Morango", "Frutas vermelhas", "Acerola", "Goiaba", "Maracujá", "Limão", "Abacaxi com hortelã", "Mistura de frutas (escrever)", "Outra fruta (escrever)"]
             },
             {"name": "", "need": "suco", "may": "natural", "rest": true, "optional": true}
           ]
@@ -368,7 +387,7 @@
           "id": "queijo",
           "title": "Queijo",
           "sector": "cozinha",
-          "addons": "ovo queijo bacon cebola tomate mel 1",
+          "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Para viagem"],
           "kinds": [{"name": "Frito", "need": "queijo frito", "optional": true}, {"name": "Porção", "need": "porcao queijo", "optional": true}]
         },
