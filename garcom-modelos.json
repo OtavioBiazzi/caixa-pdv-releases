@@ -5,12 +5,12 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 3,
+      "version": 4,
       "date": "2026-12-30",
       "changes": [
-        "As linhas de sempre voltaram para a ordem de sempre, e as novas ficam só no final de cada bloco.",
-        "Suco e Água de Coco: os tipos na ordem de antes.",
-        "Linha nova no final dos sucos: Manga."
+        "Pratos quentes do cardápio: todos com os adicionais soltos de ovo, queijo, bacon, tomate, cebola, cebola/tomate e mel.",
+        "Suco: entrou Açaí com coco, no fim da lista. Açaí com morango, banana e outra fruta viraram “Açaí com... (escrever)”.",
+        "Água de Coco: fica só a pura. Coco com açaí ou com outra coisa agora está em Suco."
       ],
       "sectors": [
         {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe"},
@@ -87,6 +87,7 @@
           "id": "tortinha-de-mandioca",
           "title": "Tortinha de Mandioca",
           "sector": "cozinha",
+          "addons": "mel 1 cebola tomate ovo queijo bacon",
           "notes": ["Para viagem"],
           "kinds": [
             {"name": "Palmito", "need": "tortinha|torta palmito", "may": "salgada mandioca", "optional": true},
@@ -103,6 +104,7 @@
           "id": "coxinha-de-mandioca",
           "title": "Coxinha de Mandioca",
           "sector": "cozinha",
+          "addons": "mel 1 cebola tomate ovo queijo bacon",
           "notes": ["Para viagem"],
           "kinds": [
             {"name": "Com Catupiry", "need": "coxinha catupiry", "may": "frango mandioca", "optional": true},
@@ -114,6 +116,7 @@
           "id": "pao-de-queijo",
           "title": "Pão de Queijo",
           "sector": "cozinha",
+          "addons": "mel 1 cebola tomate ovo queijo bacon",
           "notes": ["Para viagem"],
           "kinds": [{"name": "", "need": "paodequeijo"}]
         },
@@ -225,7 +228,7 @@
               "name": "Laranja com Açaí",
               "need": "laranja acai",
               "may": "suco",
-              "options": ["Laranja com açaí", "Açaí com morango (sem laranja)", "Açaí com banana (sem laranja)", "Açaí com outra fruta (sem laranja)"]
+              "options": ["Laranja com açaí", "Açaí com... (escrever)"]
             },
             {
               "name": "Frutas",
@@ -238,6 +241,12 @@
               "need": "suco novo",
               "may": "laranja beterraba gengibre",
               "options": ["Laranja com beterraba e gengibre"]
+            },
+            {
+              "name": "Açaí com Coco",
+              "need": "coco acai",
+              "may": "agua suco",
+              "options": ["Açaí com coco", "Água de coco com... (escrever)"]
             },
             {"name": "", "need": "suco", "may": "natural", "rest": true, "optional": true}
           ]
@@ -272,15 +281,8 @@
               "name": "Com Açaí",
               "need": "coco acai",
               "may": "agua suco",
-              "options": [
-                "Com laranja (sem açaí)",
-                "Com açaí",
-                "Com morango (sem açaí)",
-                "Com abacaxi (sem açaí)",
-                "Com limão (sem açaí)",
-                "Com maracujá (sem açaí)",
-                "Com outra fruta (sem açaí)"
-              ]
+              "optional": true,
+              "options": ["Com açaí", "Com... (escrever)"]
             }
           ]
         },
@@ -353,6 +355,7 @@
           "id": "queijo",
           "title": "Queijo",
           "sector": "cozinha",
+          "addons": "mel 1 cebola tomate ovo queijo bacon",
           "notes": ["Para viagem"],
           "kinds": [{"name": "Frito", "need": "queijo frito", "optional": true}, {"name": "Porção", "need": "porcao queijo", "optional": true}]
         },
