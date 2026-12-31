@@ -5,15 +5,17 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 10,
+      "version": 11,
       "date": "2026-12-31",
       "changes": [
-        "Tortinha: a de limão e a de maracujá são doces e saem na comanda dos sucos. Palmito e frango continuam no café. Precisa do Caixa PDV 0.5.35."
+        "Tomate e cebola marcados juntos formam o prato pronto do cadastro, como ovo com tomate e cebola.",
+        "Com o Caixa PDV 0.5.37: some o botão cebola/tomate, os dois juntos entram como cebola/tomate em qualquer prato, e só cebola entra na mesa como tomate."
       ],
       "sectors": [
         {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe"},
         {"id": "sucos", "name": "Sucos", "color": "blue", "words": "suco bebida bar"}
       ],
+      "addonRules": [{"name": "CEBOLA", "as": "tomate", "both": "cebola tomate", "replaces": ["cebola"]}],
       "phrases": {
         "sem gas": "semgas",
         "pao de queijo": "paodequeijo",
@@ -146,7 +148,7 @@
             {"name": "Só mortadela", "need": "mortadela", "may": "lanchao lanche pao"},
             {"name": "Com queijo", "need": "mortadela queijo", "may": "lanchao lanche pao", "made": [{"kind": "Só mortadela", "with": ["queijo"]}]},
             {"name": "Com  queijo", "need": "mortadela queijo", "may": "lanchao lanche pao", "optional": true},
-            {"name": "Completo", "need": "mortadela completo", "may": "lanchao lanche pao queijo", "optional": true, "made": [{"kind": "Só mortadela", "with": ["queijo", "cebola tomate"]}]}
+            {"name": "Completo", "need": "mortadela completo", "may": "lanchao lanche pao queijo", "optional": true, "made": [{"kind": "Só mortadela", "with": ["queijo", "cebola tomate"]}, {"kind": "Só mortadela", "with": ["queijo", "cebola", "tomate"]}]}
           ]
         },
         {
@@ -177,7 +179,7 @@
           "kinds": [
             {"name": "", "need": "pao ovo queijo", "may": "chapa manteiga frances", "made": [{"line": "pao-c-ovo", "with": ["queijo"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo"]}]},
             {"name": "Com bacon", "need": "pao ovo queijo bacon", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon"]}, {"line": "pao-c-ovo", "with": ["queijo", "bacon"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo", "bacon"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo", "bacon"]}]},
-            {"name": "Completo", "need": "pao ovo queijo completo", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon", "cebola tomate"]}, {"line": "pao-c-ovo", "with": ["queijo", "bacon", "cebola tomate"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo", "bacon", "cebola tomate"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}]}
+            {"name": "Completo", "need": "pao ovo queijo completo", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon", "cebola tomate"]}, {"with": ["bacon", "cebola", "tomate"]}, {"line": "pao-c-ovo", "with": ["queijo", "bacon", "cebola tomate"]}, {"line": "pao-c-ovo", "with": ["queijo", "bacon", "cebola", "tomate"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo", "bacon", "cebola tomate"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo", "bacon", "cebola", "tomate"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo", "bacon", "cebola", "tomate"]}]}
           ]
         },
         {
@@ -201,10 +203,10 @@
             {"name": "Simples", "need": "ovo mexido"},
             {"name": "Com queijo", "need": "ovo mexido queijo", "optional": true, "made": [{"kind": "Simples", "with": ["queijo"]}]},
             {"name": "Com bacon", "need": "ovo mexido bacon", "optional": true, "made": [{"kind": "Simples", "with": ["bacon"]}]},
-            {"name": "Com tomate e cebola", "need": "ovo tomate", "may": "mexido cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate"]}]},
-            {"name": "Tomate, cebola e queijo", "need": "ovo mexido tomate queijo", "may": "cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate", "queijo"]}]},
-            {"name": "Tomate, cebola e bacon", "need": "ovo mexido tomate bacon", "may": "cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate", "bacon"]}]},
-            {"name": "Tomate, cebola, queijo e bacon", "need": "ovo mexido tomate queijo bacon", "may": "cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate", "queijo", "bacon"]}]},
+            {"name": "Com tomate e cebola", "need": "ovo tomate", "may": "mexido cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate"]}, {"kind": "Simples", "with": ["cebola", "tomate"]}]},
+            {"name": "Tomate, cebola e queijo", "need": "ovo mexido tomate queijo", "may": "cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate", "queijo"]}, {"kind": "Simples", "with": ["cebola", "tomate", "queijo"]}]},
+            {"name": "Tomate, cebola e bacon", "need": "ovo mexido tomate bacon", "may": "cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate", "bacon"]}, {"kind": "Simples", "with": ["cebola", "tomate", "bacon"]}]},
+            {"name": "Tomate, cebola, queijo e bacon", "need": "ovo mexido tomate queijo bacon", "may": "cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate", "queijo", "bacon"]}, {"kind": "Simples", "with": ["cebola", "tomate", "queijo", "bacon"]}]},
             {"name": "Ovo frito", "need": "ovo frito", "optional": true}
           ]
         },
@@ -216,9 +218,9 @@
           "notes": ["Sem manteiga", "Para viagem"],
           "kinds": [
             {"name": "Paulista", "need": "cuscuz paulista"},
-            {"name": "Paulista completo", "need": "cuscuz paulista completo", "optional": true, "made": [{"kind": "Paulista", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}]},
+            {"name": "Paulista completo", "need": "cuscuz paulista completo", "optional": true, "made": [{"kind": "Paulista", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}, {"kind": "Paulista", "with": ["ovo", "queijo", "bacon", "cebola", "tomate"]}]},
             {"name": "Nordestino", "need": "cuscuz nordestino"},
-            {"name": "Nordestino completo", "need": "cuscuz nordestino completo", "optional": true, "made": [{"kind": "Nordestino", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}]},
+            {"name": "Nordestino completo", "need": "cuscuz nordestino completo", "optional": true, "made": [{"kind": "Nordestino", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}, {"kind": "Nordestino", "with": ["ovo", "queijo", "bacon", "cebola", "tomate"]}]},
             {"name": "", "need": "cuscuz", "rest": true, "optional": true}
           ]
         },
