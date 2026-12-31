@@ -5,11 +5,10 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 11,
+      "version": 12,
       "date": "2026-12-31",
       "changes": [
-        "Tomate e cebola marcados juntos formam o prato pronto do cadastro, como ovo com tomate e cebola.",
-        "Com o Caixa PDV 0.5.37: some o botão cebola/tomate, os dois juntos entram como cebola/tomate em qualquer prato, e só cebola entra na mesa como tomate."
+        "Tomate e cebola em botões separados. Marcados juntos, entram como cebola/tomate. Só cebola entra na mesa como tomate, e no papel sai cebola. Atualize o Caixa PDV para a 0.5.37 antes."
       ],
       "sectors": [
         {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe"},
