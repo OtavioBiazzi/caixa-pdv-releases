@@ -5,13 +5,10 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 9,
-      "date": "2026-12-30",
+      "version": 10,
+      "date": "2026-12-31",
       "changes": [
-        "Suco: nova opção “Mistura de frutas (escrever)”, para laranja com morango e outras misturas. Cobra o preço do SUCO FRUTAS, em 390ml, 750ml e 1,5L.",
-        "Laranja com açaí e Açaí com coco: o copo de 390ml aparece mesmo para quem vinculou só as jarras na mão.",
-        "Suco: novo botão de observação “Com leite”, junto de gelo e açúcar, sem mudar o preço.",
-        "Adicionais dos pratos quentes na ordem do que mais sai: ovo, queijo, tomate, bacon, cebola e tomate."
+        "Tortinha: a de limão e a de maracujá são doces e saem na comanda dos sucos. Palmito e frango continuam no café. Precisa do Caixa PDV 0.5.35."
       ],
       "sectors": [
         {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe"},
@@ -105,7 +102,8 @@
               "name": "Tortinha salgada",
               "need": "tortinha",
               "may": "salgada mandioca",
-              "options": ["Palmito", "Frango", "Limão (doce)", "Maracujá (doce)"]
+              "options": ["Palmito", "Frango", "Limão (doce)", "Maracujá (doce)"],
+              "optionSectors": {"Limão (doce)": "sucos", "Maracujá (doce)": "sucos"}
             }
           ]
         },
