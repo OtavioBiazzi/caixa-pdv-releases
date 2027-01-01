@@ -5,16 +5,19 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 12,
-      "date": "2026-12-31",
+      "version": 13,
+      "date": "2027-01-01",
       "changes": [
-        "Tomate e cebola em botões separados. Marcados juntos, entram como cebola/tomate. Só cebola entra na mesa como tomate, e no papel sai cebola. Atualize o Caixa PDV para a 0.5.37 antes."
+        "Vitamina: sem escolher a fruta. Se pedirem uma só, o garçom escreve.",
+        "Pratos com queijo ou ovo: botão Com orégano, sem cobrar.",
+        "Precisa do Caixa PDV 0.5.38: botão Ovo mexido nos pratos com ovo; ovo a mais no ovo mexido sai como 2 ovos; na cozinha, um papel para café e outro para lanches."
       ],
       "sectors": [
-        {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe"},
+        {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe", "papers": ["Café", "Lanches"]},
         {"id": "sucos", "name": "Sucos", "color": "blue", "words": "suco bebida bar"}
       ],
       "addonRules": [{"name": "CEBOLA", "as": "tomate", "both": "cebola tomate", "replaces": ["cebola"]}],
+      "noteNeeds": {"Ovo mexido": "ovo"},
       "phrases": {
         "sem gas": "semgas",
         "pao de queijo": "paodequeijo",
@@ -54,14 +57,14 @@
       },
       "lines": [
         {
-          "id": "cafe-puro",
+          "id": "cafe-puro", "paper": "Café",
           "title": "Café Puro",
           "sector": "cozinha",
           "notes": ["Sem açúcar", "Para viagem"],
           "kinds": [{"name": "", "need": "cafe", "may": "puro coado simples"}]
         },
         {
-          "id": "cafe-c-leite",
+          "id": "cafe-c-leite", "paper": "Café",
           "title": "Café c/ Leite",
           "sector": "cozinha",
           "notes": ["Sem açúcar", "Para viagem"],
@@ -69,7 +72,7 @@
           "addons": "cappuccino po"
         },
         {
-          "id": "leite-c-chocolate",
+          "id": "leite-c-chocolate", "paper": "Café",
           "title": "Leite c/ Chocolate",
           "sector": "cozinha",
           "notes": ["Sem açúcar", "Para viagem"],
@@ -77,21 +80,21 @@
           "addons": "cappuccino po"
         },
         {
-          "id": "bolo-pedaco",
+          "id": "bolo-pedaco", "paper": "Café",
           "title": "Bolo (Pedaço)",
           "sector": "cozinha",
           "notes": ["Para viagem"],
           "kinds": [{"name": "", "need": "bolo pedaco|fatia", "options": ["Limão", "Laranja", "Sem cobertura", "Outro sabor (escrever)"]}]
         },
         {
-          "id": "cappuccino",
+          "id": "cappuccino", "paper": "Café",
           "title": "Cappuccino",
           "sector": "cozinha",
           "notes": ["Sem açúcar", "Para viagem"],
           "kinds": [{"name": "", "need": "cappuccino"}]
         },
         {
-          "id": "tortinha-de-mandioca",
+          "id": "tortinha-de-mandioca", "paper": "Lanches",
           "title": "Tortinha de Mandioca",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
@@ -109,7 +112,7 @@
           ]
         },
         {
-          "id": "coxinha-de-mandioca",
+          "id": "coxinha-de-mandioca", "paper": "Lanches",
           "title": "Coxinha de Mandioca",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
@@ -121,7 +124,7 @@
           ]
         },
         {
-          "id": "pao-de-queijo",
+          "id": "pao-de-queijo", "paper": "Lanches",
           "title": "Pão de Queijo",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
@@ -129,20 +132,20 @@
           "kinds": [{"name": "", "need": "paodequeijo"}]
         },
         {
-          "id": "misto",
+          "id": "misto", "paper": "Lanches",
           "title": "Misto",
           "sector": "cozinha",
           "breakBefore": true,
           "addons": "ovo queijo tomate bacon cebola mel 1",
-          "notes": ["Sem manteiga", "Para viagem"],
+          "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [{"name": "", "need": "misto", "may": "quente pao"}, {"name": "Completo", "need": "misto completo", "may": "quente pao", "optional": true}]
         },
         {
-          "id": "lanchao-de-mortadela",
+          "id": "lanchao-de-mortadela", "paper": "Lanches",
           "title": "Lanchão de Mortadela",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
-          "notes": ["Sem manteiga", "Para viagem"],
+          "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [
             {"name": "Só mortadela", "need": "mortadela", "may": "lanchao lanche pao"},
             {"name": "Com queijo", "need": "mortadela queijo", "may": "lanchao lanche pao", "made": [{"kind": "Só mortadela", "with": ["queijo"]}]},
@@ -151,30 +154,30 @@
           ]
         },
         {
-          "id": "pao-na-chapa",
+          "id": "pao-na-chapa", "paper": "Lanches",
           "title": "Pão na chapa",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
-          "notes": ["Sem manteiga", "Para viagem"],
+          "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [{"name": "", "need": "pao", "may": "chapa manteiga frances"}]
         },
         {
-          "id": "pao-na-chapa-c-queijo",
+          "id": "pao-na-chapa-c-queijo", "paper": "Lanches",
           "title": "Pão na chapa c/ Queijo",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
-          "notes": ["Sem manteiga", "Para viagem"],
+          "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [
             {"name": "", "need": "pao queijo", "may": "chapa manteiga frances", "made": [{"line": "pao-na-chapa", "with": ["queijo"]}]},
             {"name": "Com bacon", "need": "pao queijo bacon", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon"]}, {"line": "pao-na-chapa", "with": ["queijo", "bacon"]}]}
           ]
         },
         {
-          "id": "pao-c-ovo-e-queijo",
+          "id": "pao-c-ovo-e-queijo", "paper": "Lanches", "includes": "ovo",
           "title": "Pão c/ Ovo e Queijo",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
-          "notes": ["Sem manteiga", "Para viagem"],
+          "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [
             {"name": "", "need": "pao ovo queijo", "may": "chapa manteiga frances", "made": [{"line": "pao-c-ovo", "with": ["queijo"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo"]}]},
             {"name": "Com bacon", "need": "pao ovo queijo bacon", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon"]}, {"line": "pao-c-ovo", "with": ["queijo", "bacon"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo", "bacon"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo", "bacon"]}]},
@@ -182,22 +185,22 @@
           ]
         },
         {
-          "id": "pao-c-ovo",
+          "id": "pao-c-ovo", "paper": "Lanches", "includes": "ovo",
           "title": "Pão c/ Ovo",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
-          "notes": ["Sem manteiga", "Para viagem"],
+          "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [
             {"name": "", "need": "pao ovo", "may": "chapa manteiga frances", "made": [{"line": "pao-na-chapa", "with": ["ovo"]}]},
             {"name": "Com bacon", "need": "pao ovo bacon", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon"]}, {"line": "pao-na-chapa", "with": ["ovo", "bacon"]}]}
           ]
         },
         {
-          "id": "ovo-mexido",
+          "id": "ovo-mexido", "paper": "Lanches", "includes": "ovo",
           "title": "Ovo Mexido",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
-          "notes": ["Sem manteiga", "Para viagem"],
+          "notes": ["Sem manteiga", "Com orégano", "Para viagem"],
           "kinds": [
             {"name": "Simples", "need": "ovo mexido"},
             {"name": "Com queijo", "need": "ovo mexido queijo", "optional": true, "made": [{"kind": "Simples", "with": ["queijo"]}]},
@@ -210,11 +213,11 @@
           ]
         },
         {
-          "id": "cuscuz",
+          "id": "cuscuz", "paper": "Lanches",
           "title": "Cuscuz",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
-          "notes": ["Sem manteiga", "Para viagem"],
+          "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [
             {"name": "Paulista", "need": "cuscuz paulista"},
             {"name": "Paulista completo", "need": "cuscuz paulista completo", "optional": true, "made": [{"kind": "Paulista", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}, {"kind": "Paulista", "with": ["ovo", "queijo", "bacon", "cebola", "tomate"]}]},
@@ -293,8 +296,7 @@
             {
               "name": "Frutas",
               "need": "vitamina",
-              "may": "fruta copo",
-              "options": ["Morango", "Frutas vermelhas", "Acerola", "Goiaba", "Maracujá", "Limão", "Abacaxi com hortelã", "Outra fruta (escrever)"]
+              "may": "fruta copo"
             },
             {"name": "", "need": "vitamina", "rest": true, "optional": true}
           ]
@@ -383,15 +385,15 @@
           "kinds": [{"name": "", "need": "gatorade"}]
         },
         {
-          "id": "queijo",
+          "id": "queijo", "paper": "Lanches",
           "title": "Queijo",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
-          "notes": ["Para viagem"],
+          "notes": ["Com orégano", "Para viagem"],
           "kinds": [{"name": "Frito", "need": "queijo frito", "optional": true}, {"name": "Porção", "need": "porcao queijo", "optional": true}]
         },
         {
-          "id": "cha",
+          "id": "cha", "paper": "Café",
           "title": "Chá",
           "sector": "cozinha",
           "notes": ["Sem açúcar", "Para viagem"],
