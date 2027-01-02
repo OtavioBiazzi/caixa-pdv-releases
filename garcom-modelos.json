@@ -5,12 +5,17 @@
       "id": "loja",
       "format": 1,
       "name": "Cose Dell'Abadia",
-      "version": 13,
-      "date": "2027-01-01",
+      "version": 14,
+      "date": "2027-01-02",
       "changes": [
-        "Vitamina: sem escolher a fruta. Se pedirem uma só, o garçom escreve.",
-        "Pratos com queijo ou ovo: botão Com orégano, sem cobrar.",
-        "Precisa do Caixa PDV 0.5.38: botão Ovo mexido nos pratos com ovo; ovo a mais no ovo mexido sai como 2 ovos; na cozinha, um papel para café e outro para lanches."
+        "Gatorade pergunta o sabor. Suco de uva: tinto ou branco. Suco de abacaxi sem hortelã. Tortinha de maçã, que sai no café.",
+        "Bolo: laranja, cenoura, banana e maçã. Outro sabor o garçom escreve.",
+        "Café, leite com chocolate, cappuccino e chá: botão Frio. Cuscuz: botão + Manteiga.",
+        "Água de Coco: só a pura. Água de coco com fruta continua em Suco. O copo de 390ml do açaí volta para quem estava sem ele.",
+        "Ovo Mexido: já abre no mexido, com os adicionais na tela. Para frito, é só trocar.",
+        "Misto, lanchão de mortadela e pães já abrem no inteiro. O misto completo saiu da linha. Lanchão com queijo: é só marcar o adicional Queijo.",
+        "Açaí na tigela: botões Com leite em pó e Com leite condensado, sem cobrar.",
+        "Suco em três grupos: laranja e açaí, frutas, escrever. Outra fruta e mistura viraram um botão só."
       ],
       "sectors": [
         {"id": "cozinha", "name": "Café e cozinha", "color": "yellow", "words": "cozinha cafe", "papers": ["Café", "Lanches"]},
@@ -60,14 +65,14 @@
           "id": "cafe-puro", "paper": "Café",
           "title": "Café Puro",
           "sector": "cozinha",
-          "notes": ["Sem açúcar", "Para viagem"],
+          "notes": ["Sem açúcar", "Frio", "Para viagem"],
           "kinds": [{"name": "", "need": "cafe", "may": "puro coado simples"}]
         },
         {
           "id": "cafe-c-leite", "paper": "Café",
           "title": "Café c/ Leite",
           "sector": "cozinha",
-          "notes": ["Sem açúcar", "Para viagem"],
+          "notes": ["Sem açúcar", "Frio", "Para viagem"],
           "kinds": [{"name": "", "need": "cafe leite"}],
           "addons": "cappuccino po"
         },
@@ -75,7 +80,7 @@
           "id": "leite-c-chocolate", "paper": "Café",
           "title": "Leite c/ Chocolate",
           "sector": "cozinha",
-          "notes": ["Sem açúcar", "Para viagem"],
+          "notes": ["Sem açúcar", "Frio", "Para viagem"],
           "kinds": [{"name": "", "need": "leite chocolate", "may": "quente"}],
           "addons": "cappuccino po"
         },
@@ -84,13 +89,13 @@
           "title": "Bolo (Pedaço)",
           "sector": "cozinha",
           "notes": ["Para viagem"],
-          "kinds": [{"name": "", "need": "bolo pedaco|fatia", "options": ["Limão", "Laranja", "Sem cobertura", "Outro sabor (escrever)"]}]
+          "kinds": [{"name": "", "need": "bolo pedaco|fatia", "options": ["Laranja", "Cenoura", "Banana", "Maçã", "Outro sabor (escrever)"]}]
         },
         {
           "id": "cappuccino", "paper": "Café",
           "title": "Cappuccino",
           "sector": "cozinha",
-          "notes": ["Sem açúcar", "Para viagem"],
+          "notes": ["Sem açúcar", "Frio", "Para viagem"],
           "kinds": [{"name": "", "need": "cappuccino"}]
         },
         {
@@ -106,8 +111,9 @@
               "name": "Tortinha salgada",
               "need": "tortinha",
               "may": "salgada mandioca",
-              "options": ["Palmito", "Frango", "Limão (doce)", "Maracujá (doce)"],
-              "optionSectors": {"Limão (doce)": "sucos", "Maracujá (doce)": "sucos"}
+              "options": ["Palmito", "Frango", "Limão (doce)", "Maracujá (doce)", "Maçã (doce)"],
+              "optionSectors": {"Limão (doce)": "sucos", "Maracujá (doce)": "sucos"},
+              "optionPapers": {"Maçã (doce)": "Café"}
             }
           ]
         },
@@ -138,7 +144,7 @@
           "breakBefore": true,
           "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
-          "kinds": [{"name": "", "need": "misto", "may": "quente pao"}, {"name": "Completo", "need": "misto completo", "may": "quente pao", "optional": true}]
+          "kinds": [{"name": "", "need": "misto", "may": "quente pao", "marked": true}]
         },
         {
           "id": "lanchao-de-mortadela", "paper": "Lanches",
@@ -147,7 +153,7 @@
           "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [
-            {"name": "Só mortadela", "need": "mortadela", "may": "lanchao lanche pao"},
+            {"name": "Só mortadela", "need": "mortadela", "may": "lanchao lanche pao", "marked": true},
             {"name": "Com queijo", "need": "mortadela queijo", "may": "lanchao lanche pao", "made": [{"kind": "Só mortadela", "with": ["queijo"]}]},
             {"name": "Com  queijo", "need": "mortadela queijo", "may": "lanchao lanche pao", "optional": true},
             {"name": "Completo", "need": "mortadela completo", "may": "lanchao lanche pao queijo", "optional": true, "made": [{"kind": "Só mortadela", "with": ["queijo", "cebola tomate"]}, {"kind": "Só mortadela", "with": ["queijo", "cebola", "tomate"]}]}
@@ -159,7 +165,7 @@
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
-          "kinds": [{"name": "", "need": "pao", "may": "chapa manteiga frances"}]
+          "kinds": [{"name": "", "need": "pao", "may": "chapa manteiga frances", "marked": true}]
         },
         {
           "id": "pao-na-chapa-c-queijo", "paper": "Lanches",
@@ -168,7 +174,7 @@
           "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [
-            {"name": "", "need": "pao queijo", "may": "chapa manteiga frances", "made": [{"line": "pao-na-chapa", "with": ["queijo"]}]},
+            {"name": "", "need": "pao queijo", "may": "chapa manteiga frances", "marked": true, "made": [{"line": "pao-na-chapa", "with": ["queijo"]}]},
             {"name": "Com bacon", "need": "pao queijo bacon", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon"]}, {"line": "pao-na-chapa", "with": ["queijo", "bacon"]}]}
           ]
         },
@@ -179,7 +185,7 @@
           "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [
-            {"name": "", "need": "pao ovo queijo", "may": "chapa manteiga frances", "made": [{"line": "pao-c-ovo", "with": ["queijo"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo"]}]},
+            {"name": "", "need": "pao ovo queijo", "may": "chapa manteiga frances", "marked": true, "made": [{"line": "pao-c-ovo", "with": ["queijo"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo"]}]},
             {"name": "Com bacon", "need": "pao ovo queijo bacon", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon"]}, {"line": "pao-c-ovo", "with": ["queijo", "bacon"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo", "bacon"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo", "bacon"]}]},
             {"name": "Completo", "need": "pao ovo queijo completo", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon", "cebola tomate"]}, {"with": ["bacon", "cebola", "tomate"]}, {"line": "pao-c-ovo", "with": ["queijo", "bacon", "cebola tomate"]}, {"line": "pao-c-ovo", "with": ["queijo", "bacon", "cebola", "tomate"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo", "bacon", "cebola tomate"]}, {"line": "pao-na-chapa-c-queijo", "with": ["ovo", "bacon", "cebola", "tomate"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}, {"line": "pao-na-chapa", "with": ["ovo", "queijo", "bacon", "cebola", "tomate"]}]}
           ]
@@ -191,7 +197,7 @@
           "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [
-            {"name": "", "need": "pao ovo", "may": "chapa manteiga frances", "made": [{"line": "pao-na-chapa", "with": ["ovo"]}]},
+            {"name": "", "need": "pao ovo", "may": "chapa manteiga frances", "marked": true, "made": [{"line": "pao-na-chapa", "with": ["ovo"]}]},
             {"name": "Com bacon", "need": "pao ovo bacon", "may": "chapa manteiga frances", "optional": true, "made": [{"with": ["bacon"]}, {"line": "pao-na-chapa", "with": ["ovo", "bacon"]}]}
           ]
         },
@@ -202,7 +208,7 @@
           "addons": "ovo queijo tomate bacon cebola mel 1",
           "notes": ["Sem manteiga", "Com orégano", "Para viagem"],
           "kinds": [
-            {"name": "Simples", "need": "ovo mexido"},
+            {"name": "Simples", "need": "ovo mexido", "marked": true},
             {"name": "Com queijo", "need": "ovo mexido queijo", "optional": true, "made": [{"kind": "Simples", "with": ["queijo"]}]},
             {"name": "Com bacon", "need": "ovo mexido bacon", "optional": true, "made": [{"kind": "Simples", "with": ["bacon"]}]},
             {"name": "Com tomate e cebola", "need": "ovo tomate", "may": "mexido cebola", "optional": true, "made": [{"kind": "Simples", "with": ["cebola tomate"]}, {"kind": "Simples", "with": ["cebola", "tomate"]}]},
@@ -217,7 +223,7 @@
           "title": "Cuscuz",
           "sector": "cozinha",
           "addons": "ovo queijo tomate bacon cebola mel 1",
-          "notes": ["Sem manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
+          "notes": ["Sem manteiga", "+ Manteiga", "Com orégano", "Ovo mexido", "Para viagem"],
           "kinds": [
             {"name": "Paulista", "need": "cuscuz paulista"},
             {"name": "Paulista completo", "need": "cuscuz paulista completo", "optional": true, "made": [{"kind": "Paulista", "with": ["ovo", "queijo", "bacon", "cebola tomate"]}, {"kind": "Paulista", "with": ["ovo", "queijo", "bacon", "cebola", "tomate"]}]},
@@ -228,9 +234,15 @@
         },
         {
           "id": "suco",
+          "refill": 14,
           "title": "Suco",
           "sector": "sucos",
           "baseSize": "390ml",
+          "groups": [
+            {"name": "Laranja e açaí", "kinds": ["Laranja", "Suco novo", "Açaí", "Laranja com açaí", "Açaí com coco"]},
+            {"name": "Frutas", "kinds": ["Morango", "Frutas vermelhas", "Acerola", "Goiaba", "Maracujá", "Limão", "Abacaxi", "Abacaxi com hortelã", "Uva tinto", "Uva branco"]},
+            {"name": "Escrever", "kinds": ["Açaí com... (escrever)", "Água de coco com... (escrever)", "Outra fruta ou mistura (escrever)"]}
+          ],
           "notes": ["Sem gelo", "Pouco gelo", "Sem açúcar", "Com açúcar", "Com leite", "Para viagem"],
           "kinds": [
             {"name": "Laranja", "need": "laranja", "may": "suco natural", "juice": true},
@@ -274,12 +286,12 @@
               "optional": true,
               "options": ["Açaí com coco", "Água de coco com... (escrever)"]
             },
-            {"name": "Uva", "need": "uvasuco", "may": "integral natural", "juice": true},
+            {"name": "Uva", "need": "uvasuco", "may": "integral natural", "juice": true, "options": ["Uva tinto", "Uva branco"]},
             {
               "name": "Frutas",
               "need": "suco fruta",
               "may": "natural polpa",
-              "options": ["Morango", "Frutas vermelhas", "Acerola", "Goiaba", "Maracujá", "Limão", "Abacaxi com hortelã", "Mistura de frutas (escrever)", "Outra fruta (escrever)"]
+              "options": ["Morango", "Frutas vermelhas", "Acerola", "Goiaba", "Maracujá", "Limão", "Abacaxi com hortelã", "Abacaxi", "Outra fruta ou mistura (escrever)"]
             },
             {"name": "", "need": "suco", "may": "natural", "rest": true, "optional": true}
           ]
@@ -303,20 +315,13 @@
         },
         {
           "id": "agua-de-coco",
+          "fresh": 14,
           "title": "Água de Coco",
           "sector": "sucos",
           "baseSize": "390ml",
           "notes": ["Sem gelo", "Pouco gelo", "Sem açúcar", "Com açúcar", "Para viagem"],
           "kinds": [
-            {"name": "Pura", "need": "agua coco"},
-            {"name": "Com Laranja", "need": "coco laranja", "may": "agua suco", "optional": true},
-            {
-              "name": "Com Açaí",
-              "need": "coco acai",
-              "may": "agua suco",
-              "optional": true,
-              "options": ["Com açaí", "Com... (escrever)"]
-            }
+            {"name": "Pura", "need": "agua coco"}
           ]
         },
         {
@@ -340,8 +345,8 @@
           "title": "Açaí na tigela",
           "sector": "sucos",
           "baseSize": "390ml",
-          "addons": "mel granola leite condensado",
-          "notes": ["Sem morango", "Sem banana", "Para viagem"],
+          "addons": "mel granola",
+          "notes": ["Com leite em pó", "Com leite condensado", "Sem morango", "Sem banana", "Para viagem"],
           "kinds": [{"name": "", "need": "acai morango|banana", "may": "morango banana tigela"}]
         },
         {
@@ -382,7 +387,7 @@
           "sector": "sucos",
           "baseSize": "390ml",
           "notes": ["Para viagem"],
-          "kinds": [{"name": "", "need": "gatorade"}]
+          "kinds": [{"name": "", "need": "gatorade", "options": ["Laranja", "Limão", "Uva", "Tangerina", "Maracujá", "Morango com maracujá", "Frutas cítricas", "Berry Blue (azul)", "Outro sabor (escrever)"]}]
         },
         {
           "id": "queijo", "paper": "Lanches",
@@ -396,7 +401,7 @@
           "id": "cha", "paper": "Café",
           "title": "Chá",
           "sector": "cozinha",
-          "notes": ["Sem açúcar", "Para viagem"],
+          "notes": ["Sem açúcar", "Frio", "Para viagem"],
           "kinds": [{"name": "", "need": "cha", "may": "quente"}]
         },
         {
